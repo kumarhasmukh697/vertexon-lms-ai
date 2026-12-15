@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     'assignments',
     'notifications',
     'gamification',
+    'ai_tutor',
 
 ]
 
