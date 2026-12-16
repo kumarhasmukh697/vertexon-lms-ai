@@ -2,6 +2,11 @@
 import { useState } from "react";
 import { NavLink } from "react-router-dom";
 
+import { logoutUser } from "../../services/authService";
+import { useAuth } from "../../context/AuthContext";
+import { useNavigate } from "react-router-dom";
+
+
 import {
   LayoutDashboard,
   BookOpen,
@@ -57,6 +62,30 @@ const navigationItems = [
 
 function Sidebar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const navigate = useNavigate();
+
+  const {
+    setUser,
+    setAccessToken,
+    setRefreshToken,
+  } = useAuth();
+
+  const handleLogout = async () => {
+  try {
+    await logoutUser();
+  } catch (error) {
+    console.error("Logout API error:", error);
+  } finally {
+    setUser(null);
+    setAccessToken(null);
+    setRefreshToken(null);
+
+    setMobileOpen(false);
+
+    navigate("/login", { replace: true });
+  }
+};
 
   return (
     <>
@@ -131,7 +160,10 @@ function Sidebar() {
             </NavLink>
           </div>
 
-          <button className="sidebar-logout" disabled>
+          <button
+            className="sidebar-logout"
+            onClick={handleLogout}
+          >
             <LogOut size={18} />
             <span>Logout</span>
           </button>

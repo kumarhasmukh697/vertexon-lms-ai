@@ -516,3 +516,105 @@
     padding: 16px;
   }
 }
+
+
+
+/* Enrolled courses list */
+
+.enrolled-courses-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.enrolled-course-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+}
+
+.course-card-icon {
+  width: 55px;
+  height: 55px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1d4ed8;
+  background: #eff6ff;
+  border-radius: 12px;
+}
+
+.course-card-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.course-card-content h3 {
+  margin: 0 0 6px;
+  color: #1e293b;
+  font-size: 16px;
+}
+
+.course-card-content p {
+  margin: 0 0 12px;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.course-progress {
+  width: 100%;
+  max-width: 350px;
+  height: 7px;
+  overflow: hidden;
+  background: #e2e8f0;
+  border-radius: 20px;
+}
+
+.course-progress-fill {
+  height: 100%;
+  background: #2563eb;
+  border-radius: 20px;
+  transition: width 0.3s ease;
+}
+
+.course-progress-label {
+  display: block;
+  margin-top: 7px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.course-status {
+  padding: 6px 10px;
+  border-radius: 20px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-size: 12px;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+.course-status.completed {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+@media (max-width: 600px) {
+  .enrolled-course-card {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .course-card-content {
+    width: calc(100% - 70px);
+  }
+
+  .course-status {
+    margin-left: 67px;
+  }
+}
