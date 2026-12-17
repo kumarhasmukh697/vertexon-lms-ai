@@ -7,6 +7,8 @@ import Dashboard from "./pages/student/Dashboard";
 import Register from "./pages/auth/Register";
 import Login from "./pages/auth/Login";
 import ProtectedRoute from "./routes/ProtectedRoute";
+import MyCourses from "./pages/student/MyCourses";
+import CourseCatalog from "./pages/student/CourseCatalog";
 
 import "./styles/dashboard.css";
 
@@ -28,6 +30,8 @@ function App() {
             element={<Navigate to="dashboard" replace />}
           />
           <Route path="dashboard" element={<Dashboard />} />
+          <Route path="courses" element={<MyCourses />} />
+          <Route path="catalog" element={<CourseCatalog />} />
         </Route>
       </Route>
 
