@@ -8,3 +8,22 @@ export const getMyEnrollments = async () => {
 };
 
 
+
+
+// Update progress for a lecture.
+export const updateLectureProgress = async (
+  lectureId,
+  watchedSeconds,
+  isCompleted = false
+) => {
+  const response = await api.post(
+    `lectures/${lectureId}/progress/`,
+    {
+      watched_seconds: Math.floor(watchedSeconds),
+      is_completed: isCompleted,
+    }
+  );
+
+  return response.data;
+};
+

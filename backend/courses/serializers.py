@@ -66,10 +66,25 @@ class ModuleSerializer(serializers.ModelSerializer):
 
 
 
-
 class LectureSerializer(serializers.ModelSerializer):
+
+    video = serializers.FileField( write_only=True, required=False, allow_null=True)
+    pdf_material = serializers.FileField( write_only=True, required=False, allow_null=True)
+    has_video = serializers.SerializerMethodField()
+    has_pdf_material = serializers.SerializerMethodField()
+
+
     class Meta:
         model = Lecture
-        fields = [ 'id', 'module', 'title', 'description', 'video','pdf_material','transcript','duration_seconds','order','is_preview', 'created_at',]
-        read_only_fields = [ 'id', 'module', 'created_at',]
+        fields = [ 'id', 'module', 'title', 'description', 'video',
+            'pdf_material', 'has_video', 'has_pdf_material', 'transcript',
+            'duration_seconds','order','is_preview','created_at',
+        ]
 
+        read_only_fields = [ 'id', 'module', 'created_at', 'has_video', 'has_pdf_material',]
+
+    def get_has_video(self, obj):
+        return bool(obj.video)
+
+    def get_has_pdf_material(self, obj):
+        return bool(obj.pdf_material)

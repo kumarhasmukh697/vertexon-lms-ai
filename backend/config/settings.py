@@ -138,6 +138,10 @@ MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 
 
+# Private storage for protected lecture materials
+PRIVATE_MEDIA_ROOT = BASE_DIR / 'private_media'
+
+
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 

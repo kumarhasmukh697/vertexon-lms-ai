@@ -1,10 +1,25 @@
 from rest_framework import generics
+from django.contrib.auth import get_user_model
 from django.shortcuts import get_object_or_404
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from .models import Category, Course, Module, Lecture
 from .serializers import CategorySerializer, CourseSerializer, CourseApprovalSerializer, ModuleSerializer, LectureSerializer
 from rest_framework.exceptions import ValidationError, PermissionDenied
 from accounts.permissions import ( IsAdmin, IsInstructorOrAdmin, IsCourseOwnerOrAdmin,)
+
+
+import mimetypes
+
+from django.core import signing
+from django.http import HttpResponse, StreamingHttpResponse
+from django.urls import reverse
+from django.utils import timezone
+
+from rest_framework.views import APIView
+from rest_framework.response import Response
+from rest_framework import status
+
+from enrollments.models import Enrollment
 
 
 
@@ -252,3 +267,343 @@ class LectureDetailView(generics.RetrieveUpdateDestroyAPIView):
             raise PermissionDenied("You cannot delete this lecture.")
 
         instance.delete()
+
+
+
+
+
+# --------------------------------------------------
+# Protected Lecture Media Access
+# --------------------------------------------------
+
+class LectureMediaAccessView(APIView):
+
+    permission_classes = [IsAuthenticated]
+
+    TOKEN_SALT = 'vertexon-lecture-media'
+
+    TOKEN_MAX_AGE = 300  # 5 minutes
+
+    def has_lecture_access(self, user, lecture):
+
+        course = lecture.module.course
+
+        # Admin can access all lectures.
+        if user.is_superuser or user.role == 'admin':
+            return True
+
+        # Instructor can access lectures in their own course.
+        if user.role == 'instructor':
+            return course.instructor_id == user.id
+
+        # Students can access approved courses only.
+        if user.role == 'student':
+
+            if course.status != Course.Status.APPROVED:
+                return False
+
+            # Enrolled students can access all lectures.
+            is_enrolled = Enrollment.objects.filter(
+                student=user,
+                course=course
+            ).exists()
+
+            if is_enrolled:
+                return True
+
+            # Non-enrolled students can access preview lectures only.
+            return lecture.is_preview
+
+        return False
+
+    def post(self, request, lecture_id):
+
+        lecture = get_object_or_404(
+            Lecture.objects.select_related(
+                'module__course'
+            ),
+            id=lecture_id
+        )
+
+        if not self.has_lecture_access(request.user, lecture):
+            raise PermissionDenied(
+                "You do not have permission to access this lecture."
+            )
+
+        media_urls = {}
+
+        if lecture.video:
+            token = signing.dumps(
+                {
+                    'lecture_id': str(lecture.id),
+                    'media_type': 'video',
+                    'user_id': str(request.user.id),
+                },
+                salt=self.TOKEN_SALT
+            )
+
+            video_path = reverse(
+                'lecture-video',
+                kwargs={'lecture_id': lecture.id}
+            )
+
+            media_urls['video_url'] = request.build_absolute_uri(
+                f"{video_path}?token={token}"
+            )
+
+        else:
+            media_urls['video_url'] = None
+
+        if lecture.pdf_material:
+            token = signing.dumps(
+                {
+                    'lecture_id': str(lecture.id),
+                    'media_type': 'pdf',
+                    'user_id': str(request.user.id),
+                },
+                salt=self.TOKEN_SALT
+            )
+
+            pdf_path = reverse(
+                'lecture-pdf',
+                kwargs={'lecture_id': lecture.id}
+            )
+
+            media_urls['pdf_url'] = request.build_absolute_uri(
+                f"{pdf_path}?token={token}"
+            )
+
+        else:
+            media_urls['pdf_url'] = None
+
+        return Response(
+            media_urls,
+            status=status.HTTP_200_OK
+        )
+
+
+class ProtectedLectureMediaView(APIView):
+
+    permission_classes = []
+
+    TOKEN_SALT = 'vertexon-lecture-media'
+
+    TOKEN_MAX_AGE = 300
+
+    CHUNK_SIZE = 64 * 1024
+
+    def has_lecture_access(self, user, lecture):
+
+        course = lecture.module.course
+
+        if user.is_superuser or user.role == 'admin':
+            return True
+
+        if user.role == 'instructor':
+            return course.instructor_id == user.id
+
+        if user.role == 'student':
+
+            if course.status != Course.Status.APPROVED:
+                return False
+
+            is_enrolled = Enrollment.objects.filter(
+                student=user,
+                course=course
+            ).exists()
+
+            if is_enrolled:
+                return True
+
+            return lecture.is_preview
+
+        return False
+
+    def get(self, request, lecture_id, media_type):
+
+        token = request.query_params.get('token')
+
+        if not token:
+            return Response(
+                {'detail': 'Media access token is required.'},
+                status=status.HTTP_401_UNAUTHORIZED
+            )
+
+        try:
+            token_data = signing.loads(
+                token,
+                salt=self.TOKEN_SALT,
+                max_age=self.TOKEN_MAX_AGE
+            )
+
+        except signing.SignatureExpired:
+            return Response(
+                {'detail': 'Media access link has expired. Request a new link.'},
+                status=status.HTTP_401_UNAUTHORIZED
+            )
+
+        except signing.BadSignature:
+            return Response(
+                {'detail': 'Invalid media access link.'},
+                status=status.HTTP_401_UNAUTHORIZED
+            )
+
+        if (
+            token_data.get('lecture_id') != str(lecture_id)
+            or token_data.get('media_type') != media_type
+        ):
+            return Response(
+                {'detail': 'Invalid media access link.'},
+                status=status.HTTP_403_FORBIDDEN
+            )
+
+      
+
+        lecture = get_object_or_404(
+            Lecture.objects.select_related(
+                'module__course'
+            ),
+            id=lecture_id
+        )
+
+        # Verify that the original user account still exists and is active.
+        User = get_user_model()
+
+        user = User.objects.filter(
+            pk=token_data.get('user_id'),
+            is_active=True
+        ).first()
+
+        if not user:
+            return Response(
+                {'detail': 'User account is unavailable.'},
+                status=status.HTTP_401_UNAUTHORIZED
+            )
+
+        # Recheck enrollment and lecture permissions.
+        if not self.has_lecture_access(user, lecture):
+            return Response(
+                {'detail': 'You no longer have permission to access this media.'},
+                status=status.HTTP_403_FORBIDDEN
+            )
+
+        if media_type == 'video':
+            file_field = lecture.video
+
+        elif media_type == 'pdf':
+            file_field = lecture.pdf_material
+
+        else:
+            return Response(
+                {'detail': 'Invalid media type.'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        if not file_field:
+            return Response(
+                {'detail': 'This lecture does not have this media file.'},
+                status=status.HTTP_404_NOT_FOUND
+            )
+
+        storage = file_field.storage
+        file_name = file_field.name
+
+        file_size = storage.size(file_name)
+
+        # Open the private file.
+        file_object = storage.open(file_name, 'rb')
+
+        # Determine the requested byte range.
+        range_header = request.headers.get('Range')
+
+        start = 0
+        end = file_size - 1
+        response_status = status.HTTP_200_OK
+
+        if range_header:
+
+            try:
+                unit, range_value = range_header.split('=', 1)
+
+                if unit.strip() != 'bytes' or ',' in range_value:
+                    raise ValueError
+
+                start_value, end_value = range_value.split('-', 1)
+
+                if start_value:
+                    start = int(start_value)
+                    end = int(end_value) if end_value else file_size - 1
+
+                else:
+                    suffix_length = int(end_value)
+
+                    if suffix_length <= 0:
+                        raise ValueError
+
+                    start = max(file_size - suffix_length, 0)
+                    end = file_size - 1
+
+                if start < 0 or end < start or start >= file_size:
+                    raise ValueError
+
+                end = min(end, file_size - 1)
+
+                response_status = status.HTTP_206_PARTIAL_CONTENT
+
+            except (ValueError, TypeError):
+                file_object.close()
+
+                response = HttpResponse(status=416)
+                response['Content-Range'] = f'bytes */{file_size}'
+
+                return response
+
+        content_length = end - start + 1
+
+        file_object.seek(start)
+
+        def file_iterator():
+
+            remaining = content_length
+
+            try:
+                while remaining > 0:
+
+                    chunk = file_object.read(
+                        min(self.CHUNK_SIZE, remaining)
+                    )
+
+                    if not chunk:
+                        break
+
+                    remaining -= len(chunk)
+
+                    yield chunk
+
+            finally:
+                file_object.close()
+
+        content_type = (
+            'application/pdf'
+            if media_type == 'pdf'
+            else mimetypes.guess_type(file_name)[0] or 'video/mp4'
+        )
+
+        response = StreamingHttpResponse(
+            file_iterator(),
+            status=response_status,
+            content_type=content_type
+        )
+
+        response['Accept-Ranges'] = 'bytes'
+        response['Content-Length'] = str(content_length)
+        response['Content-Disposition'] = 'inline'
+
+        response['Cache-Control'] = 'private, no-store'
+
+        if response_status == status.HTTP_206_PARTIAL_CONTENT:
+            response['Content-Range'] = (
+                f'bytes {start}-{end}/{file_size}'
+            )
+
+        return response

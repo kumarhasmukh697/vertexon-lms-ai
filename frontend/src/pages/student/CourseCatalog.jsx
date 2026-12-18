@@ -1,5 +1,6 @@
 
 import { useEffect, useMemo, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 import {
   BookOpen,
@@ -23,6 +24,7 @@ function CourseCatalog() {
   const [courses, setCourses] = useState([]);
   const [categories, setCategories] = useState([]);
   const [enrollments, setEnrollments] = useState([]);
+  const navigate = useNavigate();
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -290,7 +292,7 @@ function CourseCatalog() {
             const isEnrolled = enrolledCourseIds.has(course.id);
 
             return (
-              <article className="catalog-course-card" key={course.id}>
+              <article className="catalog-course-card" key={course.id} onClick={() => navigate(`/student/courses/${course.id}`)}>
 
                 {/* Course thumbnail */}
                 <div className="catalog-course-thumbnail">
@@ -349,7 +351,10 @@ function CourseCatalog() {
                     ) : (
                       <button
                         className="catalog-enroll-button"
-                        onClick={() => handleEnrollment(course.id)}
+                        onClick={(event) => {
+                        event.stopPropagation();
+                        handleEnrollment(course.id);
+                        }}
                         disabled={enrollingCourse === course.id}
                       >
                         {enrollingCourse === course.id

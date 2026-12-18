@@ -1,6 +1,7 @@
 import uuid
 from django.db import models
 from django.conf import settings
+from .storage import PrivateMediaStorage
 
 # Create your models here.
 
@@ -76,8 +77,8 @@ class Lecture(models.Model):
     module = models.ForeignKey( Module, on_delete=models.CASCADE, related_name='lectures')
     title = models.CharField(max_length=200)
     description = models.TextField(blank=True)
-    video = models.FileField( upload_to='lectures/videos/', blank=True, null=True)
-    pdf_material = models.FileField( upload_to='lectures/pdfs/', blank=True, null=True)
+    video = models.FileField(storage=PrivateMediaStorage(), upload_to='lectures/videos/', blank=True, null=True)
+    pdf_material = models.FileField(storage=PrivateMediaStorage(), upload_to='lectures/pdfs/', blank=True, null=True)
     transcript = models.TextField(blank=True)
     duration_seconds = models.PositiveIntegerField(default=0)
     order = models.PositiveIntegerField(default=1)

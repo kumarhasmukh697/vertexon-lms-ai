@@ -9,6 +9,8 @@ import Login from "./pages/auth/Login";
 import ProtectedRoute from "./routes/ProtectedRoute";
 import MyCourses from "./pages/student/MyCourses";
 import CourseCatalog from "./pages/student/CourseCatalog";
+import CourseDetails from "./pages/student/CourseDetails";
+import LectureLearning from "./pages/student/LectureLearning";
 
 import "./styles/dashboard.css";
 
@@ -31,6 +33,8 @@ function App() {
           />
           <Route path="dashboard" element={<Dashboard />} />
           <Route path="courses" element={<MyCourses />} />
+          <Route path="courses/:courseId" element={<CourseDetails />} />
+          <Route path="lectures/:lectureId" element={<LectureLearning />}/>
           <Route path="catalog" element={<CourseCatalog />} />
         </Route>
       </Route>
