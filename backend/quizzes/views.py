@@ -1,4 +1,5 @@
 from decimal import Decimal
+from datetime import timedelta
 
 from django.shortcuts import get_object_or_404
 from django.db import transaction
@@ -63,7 +64,7 @@ class QuizListCreateView(generics.ListCreateAPIView):
             return Quiz.objects.filter(course=course)
 
         if user.role == 'student':
-            enrolled = Enrollment.objects.filter( student=user, course=course).exists()
+            enrolled = Enrollment.objects.filter( student=user, course=course, status=Enrollment.Status.ACTIVE).exists()
 
             if enrolled and course.status == Course.Status.APPROVED:
                 return Quiz.objects.filter( course=course, is_published=True).prefetch_related('questions__options')
@@ -214,9 +215,151 @@ class StartQuizAttemptView(APIView):
         if not quiz.questions.exists():
             raise ValidationError( "This quiz does not have any questions yet." )
 
-        attempt = QuizAttempt.objects.create( student=request.user, quiz=quiz)
+        attempt = QuizAttempt.objects.create( student=request.user, quiz=quiz, status=QuizAttempt.Status.IN_PROGRESS)
+
+        if attempt:
+            return Response(
+                QuizAttemptSerializer(attempt).data,
+                status=status.HTTP_200_OK
+            )
+
+        # Otherwise create a new attempt.
+        attempt = QuizAttempt.objects.create(
+            student=request.user,
+            quiz=quiz
+        )
+
+
 
         return Response( QuizAttemptSerializer(attempt).data, status=status.HTTP_201_CREATED)
+
+
+
+
+class QuizAttemptDetailView(APIView):
+    permission_classes = [IsAuthenticated]
+
+        
+    def get(self, request, attempt_id):
+        if request.user.role != "student":
+            return Response(
+                {"detail": "Only students can access quiz attempts."},
+                status=status.HTTP_403_FORBIDDEN,
+            )
+
+        attempt = get_object_or_404(
+            QuizAttempt.objects.select_related("quiz"),
+            id=attempt_id,
+            student=request.user,
+        )
+
+        saved_answers = StudentAnswer.objects.filter(
+            attempt=attempt
+        ).values("question_id", "selected_option_id")
+
+        return Response(
+            {
+                **QuizAttemptSerializer(attempt).data,
+                "answers": [
+                    {
+                        "question": str(answer["question_id"]),
+                        "selected_option": (
+                            str(answer["selected_option_id"])
+                            if answer["selected_option_id"]
+                            else None
+                        ),
+                    }
+                    for answer in saved_answers
+                ],
+            },
+            status=status.HTTP_200_OK,
+        )
+
+
+
+
+class SaveQuizAnswerView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request, attempt_id):
+        if request.user.role != "student":
+            return Response(
+                {"detail": "Only students can save quiz answers."},
+                status=status.HTTP_403_FORBIDDEN,
+            )
+
+        attempt = get_object_or_404(
+            QuizAttempt.objects.select_related("quiz"),
+            id=attempt_id,
+            student=request.user,
+        )
+
+        if attempt.status != QuizAttempt.Status.IN_PROGRESS:
+            return Response(
+                {"detail": "This quiz attempt is no longer active."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        deadline = attempt.started_at + timedelta(
+            minutes=attempt.quiz.duration_minutes
+        )
+
+        if timezone.now() >= deadline:
+            attempt.status = QuizAttempt.Status.EXPIRED
+            attempt.total_marks = sum(
+                question.marks
+                for question in attempt.quiz.questions.all()
+            )
+            attempt.score = 0
+            attempt.percentage = Decimal("0.00")
+            attempt.passed = False
+            attempt.submitted_at = timezone.now()
+            attempt.save()
+
+            return Response(
+                {"detail": "Quiz time has expired."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        question_id = request.data.get("question")
+        option_id = request.data.get("selected_option")
+
+        if not question_id or not option_id:
+            return Response(
+                {"detail": "Question and selected option are required."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        question = get_object_or_404(
+            Question,
+            id=question_id,
+            quiz=attempt.quiz,
+        )
+
+        option = get_object_or_404(
+            Option,
+            id=option_id,
+            question=question,
+        )
+
+        answer, created = StudentAnswer.objects.update_or_create(
+            attempt=attempt,
+            question=question,
+            defaults={
+                "selected_option": option,
+                "is_correct": False,
+                "awarded_marks": 0,
+            },
+        )
+
+        return Response(
+            {
+                "message": "Answer saved successfully.",
+                "question": str(question.id),
+                "selected_option": str(option.id),
+            },
+            status=status.HTTP_200_OK,
+        )
 
 
 
@@ -235,6 +378,34 @@ class SubmitQuizAttemptView(APIView):
             QuizAttempt.objects.select_for_update(),
             id=attempt_id, student=request.user, status=QuizAttempt.Status.IN_PROGRESS
         )
+
+        # Calculate the quiz deadline.
+        deadline = attempt.started_at + timedelta(
+            minutes=attempt.quiz.duration_minutes
+        )
+
+        # Close the attempt if its time has expired.
+        if timezone.now() > deadline:
+
+            attempt.status = QuizAttempt.Status.EXPIRED
+            attempt.total_marks = sum(
+                question.marks
+                for question in attempt.quiz.questions.all()
+            )
+            attempt.score = 0
+            attempt.percentage = Decimal('0.00')
+            attempt.passed = False
+            attempt.submitted_at = timezone.now()
+
+            attempt.save()
+
+            return Response(
+                {
+                    "detail": "Quiz time has expired.",
+                    "status": "expired"
+                },
+                status=status.HTTP_400_BAD_REQUEST
+            )
 
         answers = request.data.get('answers')
 
@@ -280,10 +451,14 @@ class SubmitQuizAttemptView(APIView):
             correct = option.is_correct
             awarded = question.marks if correct else 0
 
-            StudentAnswer.objects.create(
-                attempt=attempt,question=question,
-                selected_option=option, is_correct=correct,
-                awarded_marks=awarded
+            StudentAnswer.objects.update_or_create(
+                attempt=attempt,
+                question=question,
+                defaults={
+                    "selected_option": option,
+                    "is_correct": correct,
+                    "awarded_marks": awarded,
+                },
             )
 
             score += awarded

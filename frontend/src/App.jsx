@@ -11,6 +11,9 @@ import MyCourses from "./pages/student/MyCourses";
 import CourseCatalog from "./pages/student/CourseCatalog";
 import CourseDetails from "./pages/student/CourseDetails";
 import LectureLearning from "./pages/student/LectureLearning";
+import Quizzes from "./pages/student/Quizzes";
+import QuizDetails from "./pages/student/QuizDetails";
+import QuizAttempt from "./pages/student/QuizAttempt";
 
 import "./styles/dashboard.css";
 
@@ -36,6 +39,9 @@ function App() {
           <Route path="courses/:courseId" element={<CourseDetails />} />
           <Route path="lectures/:lectureId" element={<LectureLearning />}/>
           <Route path="catalog" element={<CourseCatalog />} />
+          <Route path="quizzes" element={<Quizzes />} />
+          <Route path="quizzes/:quizId" element={<QuizDetails />} />
+          <Route path="quizzes/:quizId/attempt/:attemptId" element={<QuizAttempt />}/>
         </Route>
       </Route>
 

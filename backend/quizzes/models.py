@@ -61,6 +61,7 @@ class QuizAttempt(models.Model):
     class Status(models.TextChoices):
         IN_PROGRESS = 'in_progress', 'In Progress'
         SUBMITTED = 'submitted', 'Submitted'
+        EXPIRED = 'expired', 'Expired'
 
     id = models.UUIDField( primary_key=True, default=uuid.uuid4, editable=False)
     student = models.ForeignKey( settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='quiz_attempts')

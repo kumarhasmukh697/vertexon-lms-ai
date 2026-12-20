@@ -26,7 +26,7 @@ function LectureLearning() {
   const { lectureId } = useParams();
 
   const videoRef = useRef(null);
-  const lastSavedTime = useRef(0);
+  // const lastSavedTime = useRef(0);
   const progressRequestInProgress = useRef(false);
   const progressUnavailable = useRef(false);
 
@@ -94,7 +94,7 @@ function LectureLearning() {
         isCompleted
       );
 
-      lastSavedTime.current = watchedSeconds;
+      // lastSavedTime.current = watchedSeconds;
 
       if (isCompleted) {
         setCompleted(true);
@@ -119,39 +119,39 @@ function LectureLearning() {
 
 
   // Save progress periodically while the video is playing.
-  const handleTimeUpdate = () => {
+  // const handleTimeUpdate = () => {
 
-    const video = videoRef.current;
+  //   const video = videoRef.current;
 
-    if (!video || !video.duration) {
-      return;
-    }
+  //   if (!video || !video.duration) {
+  //     return;
+  //   }
 
-    const currentTime = Math.floor(video.currentTime);
+  //   const currentTime = Math.floor(video.currentTime);
 
-    if (currentTime - lastSavedTime.current >= 10) {
-      saveProgress(currentTime);
-    }
+  //   if (currentTime - lastSavedTime.current >= 10) {
+  //     saveProgress(currentTime);
+  //   }
 
-  };
+  // };
 
 
   // Save progress when the student pauses the video.
-  const handleVideoPause = () => {
+  // const handleVideoPause = () => {
 
-    const video = videoRef.current;
+  //   const video = videoRef.current;
 
-    if (!video || video.ended) {
-      return;
-    }
+  //   if (!video || video.ended) {
+  //     return;
+  //   }
 
-    const currentTime = Math.floor(video.currentTime);
+  //   const currentTime = Math.floor(video.currentTime);
 
-    if (currentTime > lastSavedTime.current) {
-      saveProgress(currentTime);
-    }
+  //   if (currentTime > lastSavedTime.current) {
+  //     saveProgress(currentTime);
+  //   }
 
-  };
+  // };
 
 
   // Mark the lecture complete when the video finishes.
@@ -268,8 +268,8 @@ function LectureLearning() {
               ref={videoRef}
               controls
               preload="metadata"
-              onTimeUpdate={handleTimeUpdate}
-              onPause={handleVideoPause}
+              // onTimeUpdate={handleTimeUpdate}
+              // onPause={handleVideoPause}
               onEnded={handleVideoEnded}
             >
               <source
