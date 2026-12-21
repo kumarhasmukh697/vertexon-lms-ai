@@ -40,6 +40,8 @@ class CategoryListCreateView(generics.ListCreateAPIView):
         return [AllowAny()]
 
 
+
+
 class CourseListCreateView(generics.ListCreateAPIView):
     serializer_class = CourseSerializer
 
@@ -50,12 +52,31 @@ class CourseListCreateView(generics.ListCreateAPIView):
         return [AllowAny()]
 
     def get_queryset(self):
+        user = self.request.user
+
+        # Admin can view all courses.
+        if user.is_authenticated and (
+            user.is_superuser or user.role == 'admin'
+        ):
+            return Course.objects.all().select_related(
+                'instructor', 'category'
+            )
+
+        # Instructor can view all courses created by them.
+        if user.is_authenticated and user.role == 'instructor':
+            return Course.objects.filter(
+                instructor=user
+            ).select_related('instructor', 'category')
+
+        # Students and visitors can view approved courses only.
         return Course.objects.filter(
             status=Course.Status.APPROVED
         ).select_related('instructor', 'category')
 
     def perform_create(self, serializer):
         serializer.save(instructor=self.request.user)
+
+
 
 
 class CourseDetailView(generics.RetrieveUpdateDestroyAPIView):

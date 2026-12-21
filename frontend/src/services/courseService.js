@@ -74,3 +74,12 @@ export const getLectureDetails = async (lectureId) => {
 
   return response.data;
 };
+
+
+
+
+// Fetch courses belonging to the logged-in instructor.
+export const getInstructorCourses = async () => {
+  const response = await api.get("courses/");
+  return response.data;
+};

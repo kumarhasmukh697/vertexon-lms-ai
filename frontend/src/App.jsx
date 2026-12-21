@@ -14,6 +14,11 @@ import LectureLearning from "./pages/student/LectureLearning";
 import Quizzes from "./pages/student/Quizzes";
 import QuizDetails from "./pages/student/QuizDetails";
 import QuizAttempt from "./pages/student/QuizAttempt";
+import Assignments from "./pages/student/Assignments";
+import AssignmentDetails from "./pages/student/AssignmentDetails";
+import InstructorDashboardLayout from "./layouts/InstructorDashboardLayout";
+import InstructorDashboard from "./pages/instructor/InstructorDashboard";
+import InstructorCourses from "./pages/instructor/InstructorCourses";
 
 import "./styles/dashboard.css";
 
@@ -42,6 +47,18 @@ function App() {
           <Route path="quizzes" element={<Quizzes />} />
           <Route path="quizzes/:quizId" element={<QuizDetails />} />
           <Route path="quizzes/:quizId/attempt/:attemptId" element={<QuizAttempt />}/>
+          <Route path="assignments" element={<Assignments />} />
+          <Route path="assignments/:assignmentId" element={<AssignmentDetails />}/>
+        </Route>
+      </Route>
+
+
+      {/* Instructor protected pages */}
+      <Route element={<ProtectedRoute allowedRoles={["INSTRUCTOR"]} />}>
+        <Route path="/instructor" element={<InstructorDashboardLayout />}>
+          <Route index  element={<Navigate to="dashboard" replace />}/>
+          <Route path="dashboard" element={<InstructorDashboard />}/>
+          <Route path="courses" element={<InstructorCourses />}/>
         </Route>
       </Route>
 
