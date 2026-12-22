@@ -19,6 +19,10 @@ import AssignmentDetails from "./pages/student/AssignmentDetails";
 import InstructorDashboardLayout from "./layouts/InstructorDashboardLayout";
 import InstructorDashboard from "./pages/instructor/InstructorDashboard";
 import InstructorCourses from "./pages/instructor/InstructorCourses";
+import CourseForm from "./pages/instructor/CourseForm";
+import InstructorAssignments from "./pages/instructor/InstructorAssignments";
+import InstructorAssignmentForm from "./pages/instructor/InstructorAssignmentForm";
+import InstructorAssignmentSubmissions from "./pages/instructor/InstructorAssignmentSubmissions";
 
 import "./styles/dashboard.css";
 
@@ -59,6 +63,12 @@ function App() {
           <Route index  element={<Navigate to="dashboard" replace />}/>
           <Route path="dashboard" element={<InstructorDashboard />}/>
           <Route path="courses" element={<InstructorCourses />}/>
+          <Route path="courses/create" element={<CourseForm />}/>
+          <Route path="courses/:courseId/edit" element={<CourseForm />}/>
+          <Route path="assignments" element={<InstructorAssignments />} />
+          <Route path="assignments/create" element={<InstructorAssignmentForm />}/>
+          <Route path="assignments/:assignmentId/edit"  element={<InstructorAssignmentForm />}/>
+          <Route path="assignments/:assignmentId/submissions" element={<InstructorAssignmentSubmissions />}/>
         </Route>
       </Route>
 

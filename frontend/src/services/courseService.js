@@ -83,3 +83,29 @@ export const getInstructorCourses = async () => {
   const response = await api.get("courses/");
   return response.data;
 };
+
+
+
+
+
+// Create a new course.
+export const createCourse = async (formData) => {
+  const response = await api.post("courses/", formData);
+  return response.data;
+};
+
+// Update an existing course.
+export const updateCourse = async (courseId, formData) => {
+  const response = await api.patch(
+    `courses/${courseId}/`,
+    formData
+  );
+
+  return response.data;
+};
+
+// Delete an existing course.
+export const deleteCourse = async (courseId) => {
+  const response = await api.delete(`courses/${courseId}/`);
+  return response.data;
+};

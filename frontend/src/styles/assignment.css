@@ -347,8 +347,9 @@
 
 .instructor-course-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
+  align-items: start;
 }
 
 .instructor-course-card {
@@ -366,16 +367,19 @@
 }
 
 .instructor-course-thumbnail {
+  position: relative;
   width: 100%;
-  height: 175px;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
-  background: #eff6ff;
+  background: #0f172a;
 }
 
 .instructor-course-thumbnail img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  object-position: center;
+  display: block;
 }
 
 .instructor-course-placeholder {
@@ -388,7 +392,7 @@
 }
 
 .instructor-course-content {
-  padding: 19px;
+  padding: 16px;
 }
 
 .instructor-course-card-top {
@@ -435,7 +439,7 @@
 
 .instructor-course-content h3 {
   color: #172554;
-  font-size: 18px;
+  font-size: 15px;
   margin: 0 0 9px;
 }
 
@@ -491,13 +495,18 @@
   animation: assignment-rotate 1s linear infinite;
 }
 
-@media (max-width: 850px) {
+
+@media (max-width: 1100px) {
   .instructor-course-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 600px) {
+  .instructor-course-grid {
+    grid-template-columns: 1fr;
+  }
+
   .instructor-courses-header {
     align-items: flex-start;
     flex-direction: column;
@@ -507,3 +516,1174 @@
     font-size: 25px;
   }
 }
+
+
+
+
+/* =========================================
+   INSTRUCTOR ASSIGNMENTS
+========================================= */
+
+.instructor-assignments-page {
+  width: 100%;
+}
+
+.instructor-assignment-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 26px;
+}
+
+.instructor-assignment-header h1 {
+  margin: 0 0 7px;
+  color: #1e293b;
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.instructor-assignment-header p {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.instructor-assignment-total {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 15px;
+  border: 1px solid #dbeafe;
+  border-radius: 10px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.instructor-assignment-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+.instructor-assignment-card {
+  min-width: 0;
+  padding: 19px;
+  border: 1px solid #e2e8f0;
+  border-radius: 13px;
+  background: #ffffff;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.instructor-assignment-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 20px rgba(15, 23, 42, 0.06);
+}
+
+.instructor-assignment-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 17px;
+}
+
+.instructor-assignment-course {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.instructor-assignment-status {
+  flex-shrink: 0;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.instructor-assignment-status.published {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.instructor-assignment-status.draft {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.instructor-assignment-card h3 {
+  margin: 0 0 9px;
+  color: #1e293b;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.instructor-assignment-description {
+  display: -webkit-box;
+  min-height: 40px;
+  margin: 0 0 19px;
+  overflow: hidden;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.6;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.instructor-assignment-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  padding-top: 15px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.instructor-assignment-meta div {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.instructor-assignment-meta svg {
+  flex-shrink: 0;
+  color: #64748b;
+}
+
+.instructor-assignment-loading {
+  padding: 50px 20px;
+  color: #64748b;
+  text-align: center;
+}
+
+.instructor-assignment-empty {
+  padding: 65px 20px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 14px;
+  background: #ffffff;
+  text-align: center;
+}
+
+.instructor-assignment-empty-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 65px;
+  height: 65px;
+  margin-bottom: 15px;
+  border-radius: 50%;
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.instructor-assignment-empty h3 {
+  margin: 0 0 8px;
+  color: #1e293b;
+  font-size: 18px;
+}
+
+.instructor-assignment-empty p {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.instructor-assignment-error {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  padding: 13px 15px;
+  border: 1px solid #fecaca;
+  border-radius: 9px;
+  background: #fef2f2;
+  color: #b91c1c;
+  font-size: 14px;
+}
+
+@media (max-width: 1100px) {
+  .instructor-assignment-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .instructor-assignment-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .instructor-assignment-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
+
+/* =========================================
+   INSTRUCTOR ASSIGNMENT FORM
+========================================= */
+
+.instructor-assignment-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.instructor-assignment-create-button,
+.instructor-assignment-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 17px;
+  border: none;
+  border-radius: 9px;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.instructor-assignment-create-button:hover,
+.instructor-assignment-submit:hover {
+  background: #1d4ed8;
+}
+
+.instructor-assignment-form-page {
+  width: 100%;
+  max-width: 950px;
+  margin: 0 auto;
+}
+
+.instructor-assignment-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 22px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #475569;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.instructor-assignment-back:hover {
+  color: #2563eb;
+}
+
+.instructor-assignment-form-heading {
+  margin-bottom: 24px;
+}
+
+.instructor-assignment-form-heading h1 {
+  margin: 0 0 7px;
+  color: #1e293b;
+  font-size: 25px;
+}
+
+.instructor-assignment-form-heading p {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.instructor-assignment-form {
+  padding: 26px;
+  border: 1px solid #e2e8f0;
+  border-radius: 13px;
+  background: #ffffff;
+}
+
+.instructor-assignment-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 21px;
+}
+
+.instructor-assignment-field > label {
+  color: #334155;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.instructor-assignment-field input:not([type="checkbox"]),
+.instructor-assignment-field select,
+.instructor-assignment-field textarea {
+  width: 100%;
+  padding: 12px 13px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  outline: none;
+  background: #ffffff;
+  color: #1e293b;
+  font-family: inherit;
+  font-size: 13px;
+  box-sizing: border-box;
+}
+
+.instructor-assignment-field textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.instructor-assignment-field input:focus,
+.instructor-assignment-field select:focus,
+.instructor-assignment-field textarea:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.instructor-assignment-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.instructor-assignment-upload {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 17px;
+  border: 1px dashed #94a3b8;
+  border-radius: 9px;
+  background: #f8fafc;
+  color: #2563eb !important;
+  cursor: pointer;
+}
+
+.instructor-assignment-upload span {
+  color: #334155;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.instructor-assignment-upload small {
+  margin-left: auto;
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.instructor-assignment-selected-file {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 9px;
+  color: #475569;
+  font-size: 12px;
+}
+
+.instructor-assignment-selected-file button {
+  margin-left: auto;
+  border: none;
+  background: transparent;
+  color: #dc2626;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.instructor-assignment-publish-option {
+  margin: 8px 0 25px;
+  padding: 15px;
+  border: 1px solid #dbeafe;
+  border-radius: 9px;
+  background: #eff6ff;
+}
+
+.instructor-assignment-publish-option label {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  cursor: pointer;
+}
+
+.instructor-assignment-publish-option input {
+  margin-top: 3px;
+  accent-color: #2563eb;
+}
+
+.instructor-assignment-publish-option span {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.instructor-assignment-publish-option strong {
+  color: #1e3a8a;
+  font-size: 13px;
+}
+
+.instructor-assignment-publish-option small {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.instructor-assignment-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 18px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.instructor-assignment-cancel {
+  padding: 11px 18px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #475569;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.instructor-assignment-cancel:hover {
+  background: #f8fafc;
+}
+
+.instructor-assignment-submit:disabled,
+.instructor-assignment-cancel:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.instructor-assignment-form-error {
+  margin-bottom: 20px;
+  padding: 12px 14px;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  background: #fef2f2;
+  color: #b91c1c;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 700px) {
+  .instructor-assignment-header-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .instructor-assignment-form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .instructor-assignment-form {
+    padding: 18px;
+  }
+
+  .instructor-assignment-upload {
+    flex-wrap: wrap;
+  }
+
+  .instructor-assignment-upload small {
+    width: 100%;
+    margin-left: 33px;
+  }
+}
+
+@media (max-width: 450px) {
+  .instructor-assignment-form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .instructor-assignment-form-actions button {
+    width: 100%;
+  }
+}
+
+
+/* Assignment card actions */
+
+.instructor-assignment-card-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 17px;
+  padding-top: 14px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.instructor-assignment-edit-button,
+.instructor-assignment-delete-button {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.instructor-assignment-edit-button {
+  border: 1px solid #bfdbfe;
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.instructor-assignment-edit-button:hover {
+  background: #dbeafe;
+}
+
+.instructor-assignment-delete-button {
+  border: 1px solid #fecaca;
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.instructor-assignment-delete-button:hover {
+  background: #fee2e2;
+}
+
+.instructor-assignment-delete-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+
+
+
+
+/* Instructor course creation and editing */
+
+.course-form-page {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.course-form-card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 28px;
+}
+
+.course-form-heading {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 28px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.course-form-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
+  color: #2563eb;
+  background: #eff6ff;
+  border-radius: 12px;
+}
+
+.course-form-heading h1 {
+  color: #172554;
+  font-size: 23px;
+  margin: 0 0 6px;
+}
+
+.course-form-heading p {
+  color: #64748b;
+  font-size: 13px;
+  margin: 0;
+}
+
+.course-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.course-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.course-form-field label {
+  color: #334155;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.course-form-field input,
+.course-form-field textarea,
+.course-form-field select {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px 13px;
+  color: #172554;
+  background: #fff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  outline: none;
+  font: inherit;
+  font-size: 14px;
+}
+
+.course-form-field textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.course-form-field input:focus,
+.course-form-field textarea:focus,
+.course-form-field select:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.course-form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.course-form-hint {
+  color: #64748b;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.course-thumbnail-input {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 17px;
+  color: #2563eb;
+  background: #f8fbff;
+  border: 1px dashed #93c5fd;
+  border-radius: 9px;
+  overflow: hidden;
+}
+
+.course-thumbnail-input input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.course-thumbnail-input span {
+  color: #475569;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.course-existing-thumbnail {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 5px;
+}
+
+.course-existing-thumbnail img {
+  width: 100px;
+  height: 65px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.course-existing-thumbnail span {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.course-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  padding-top: 20px;
+  margin-top: 5px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.course-cancel-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 17px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  color: #475569;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.course-cancel-button:hover {
+  background: #f8fafc;
+}
+
+.course-form-actions .assignment-primary-button {
+  margin-top: 0;
+}
+
+@media (max-width: 650px) {
+  .course-form-card {
+    padding: 19px;
+  }
+
+  .course-form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .course-form-heading h1 {
+    font-size: 20px;
+  }
+
+  .course-form-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .course-form-actions a,
+  .course-form-actions button {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+
+
+
+/* Instructor course management actions */
+
+.instructor-course-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.instructor-course-header-actions .assignment-primary-button {
+  margin-top: 0;
+}
+
+.instructor-course-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 17px;
+  padding-top: 15px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.instructor-course-edit-button,
+.instructor-course-delete-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 13px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: 0.2s ease;
+}
+
+.instructor-course-edit-button {
+  color: #1d4ed8;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+}
+
+.instructor-course-edit-button:hover {
+  background: #dbeafe;
+}
+
+.instructor-course-delete-button {
+  color: #dc2626;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+}
+
+.instructor-course-delete-button:hover {
+  background: #fee2e2;
+}
+
+@media (max-width: 600px) {
+  .instructor-course-header-actions {
+    width: 100%;
+  }
+
+  .instructor-course-header-actions > * {
+    flex: 1;
+  }
+}
+
+
+
+/* =========================================
+   INSTRUCTOR SUBMISSION MANAGEMENT
+========================================= */
+
+.instructor-assignment-view-button {
+  flex: 1.3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 10px;
+  border: 1px solid #ddd6fe;
+  border-radius: 8px;
+  background: #f5f3ff;
+  color: #6d28d9;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  text-align: center;
+}
+
+.instructor-assignment-view-button:hover {
+  background: #ede9fe;
+}
+
+.instructor-submissions-page {
+  width: 100%;
+}
+
+.instructor-submissions-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 25px;
+  padding: 22px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.instructor-submissions-heading h1 {
+  margin: 0 0 8px;
+  color: #1e293b;
+  font-size: 23px;
+}
+
+.instructor-submissions-heading p {
+  margin: 0 0 8px;
+  color: #475569;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.instructor-submissions-heading > div:first-child > span {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.instructor-submission-count {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 15px;
+  border-radius: 9px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.instructor-submissions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.instructor-submission-card {
+  padding: 22px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.instructor-submission-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 17px;
+}
+
+.instructor-submission-student {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.instructor-submission-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.instructor-submission-student h3 {
+  margin: 0 0 5px;
+  color: #1e293b;
+  font-size: 15px;
+}
+
+.instructor-submission-student p {
+  margin: 0;
+  color: #64748b;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.instructor-submission-status {
+  flex-shrink: 0;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.instructor-submission-status.submitted {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.instructor-submission-status.graded {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.instructor-submission-date {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 19px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.instructor-submission-content {
+  margin-bottom: 17px;
+}
+
+.instructor-submission-content h4,
+.instructor-grading-heading h4 {
+  margin: 0 0 10px;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.instructor-submission-text {
+  margin: 0;
+  padding: 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #f8fafc;
+  color: #475569;
+  font-size: 13px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.instructor-submission-no-text {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.instructor-submission-file {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding: 13px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.instructor-submission-file > div,
+.instructor-submission-file a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.instructor-submission-file > div {
+  color: #475569;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.instructor-submission-file a {
+  color: #2563eb;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.instructor-grading-form {
+  padding: 19px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #f8fafc;
+}
+
+.instructor-grading-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 17px;
+  color: #2563eb;
+}
+
+.instructor-grading-heading h4 {
+  margin: 0;
+  color: #1e293b;
+}
+
+.instructor-grading-marks,
+.instructor-grading-feedback {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.instructor-grading-marks label,
+.instructor-grading-feedback label {
+  color: #334155;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.instructor-grading-marks input,
+.instructor-grading-feedback textarea {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  outline: none;
+  background: #ffffff;
+  color: #1e293b;
+  font-family: inherit;
+  font-size: 13px;
+  box-sizing: border-box;
+}
+
+.instructor-grading-feedback textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.instructor-grading-marks input:focus,
+.instructor-grading-feedback textarea:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.instructor-grading-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 17px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.instructor-grading-submit:hover {
+  background: #1d4ed8;
+}
+
+.instructor-grading-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.instructor-grading-error,
+.instructor-grading-success {
+  margin-bottom: 13px;
+  padding: 10px 12px;
+  border-radius: 7px;
+  font-size: 12px;
+}
+
+.instructor-grading-error {
+  border: 1px solid #fecaca;
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.instructor-grading-success {
+  border: 1px solid #bbf7d0;
+  background: #f0fdf4;
+  color: #15803d;
+}
+
+@media (max-width: 650px) {
+  .instructor-submissions-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .instructor-submission-header {
+    align-items: flex-start;
+  }
+
+  .instructor-submission-card {
+    padding: 15px;
+  }
+
+  .instructor-grading-form {
+    padding: 14px;
+  }
+
+  .instructor-submission-file {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .instructor-assignment-card-actions {
+    flex-wrap: wrap;
+  }
+}
+

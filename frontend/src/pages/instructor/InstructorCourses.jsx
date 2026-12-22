@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 
 import {
   BookOpen,
@@ -7,9 +8,13 @@ import {
   GraduationCap,
   IndianRupee,
   Layers3,
+  Plus,
+  Pencil,
+  Trash2,
 } from "lucide-react";
 
-import { getInstructorCourses } from "../../services/courseService";
+import { getInstructorCourses, deleteCourse, } from "../../services/courseService";
+import "../../styles/assignment.css";
 
 function InstructorCourses() {
   const [courses, setCourses] = useState([]);
@@ -44,6 +49,32 @@ function InstructorCourses() {
     fetchCourses();
   }, []);
 
+
+  const handleDeleteCourse = async (courseId, courseTitle) => {
+  const confirmed = window.confirm(
+    `Are you sure you want to delete "${courseTitle}"? This action cannot be undone.`
+  );
+
+  if (!confirmed) return;
+
+  try {
+    setError("");
+
+    await deleteCourse(courseId);
+
+    setCourses((previous) =>
+      previous.filter((course) => course.id !== courseId)
+    );
+  } catch (err) {
+    console.error("Course deletion error:", err);
+
+    setError(
+      err.response?.data?.detail ||
+      "Unable to delete this course. Please try again."
+    );
+  }
+};
+
   const getStatusLabel = (status) => {
     const labels = {
       draft: "Draft",
@@ -77,25 +108,35 @@ function InstructorCourses() {
 
       <div className="instructor-courses-header">
         <div>
-          <span className="assignment-page-label">
+            <span className="assignment-page-label">
             <GraduationCap size={17} />
             Instructor Workspace
-          </span>
+            </span>
 
-          <h1>My Courses</h1>
+            <h1>My Courses</h1>
 
-          <p>
+            <p>
             View and manage the courses you have created.
-          </p>
+            </p>
         </div>
 
-        <button
-          className="assignment-refresh-button"
-          onClick={fetchCourses}
-        >
-          <RefreshCw size={16} />
-          Refresh
-        </button>
+        <div className="instructor-course-header-actions">
+            <button
+            className="assignment-refresh-button"
+            onClick={fetchCourses}
+            >
+            <RefreshCw size={16} />
+            Refresh
+            </button>
+
+            <Link
+            to="/instructor/courses/create"
+            className="assignment-primary-button"
+            >
+            <Plus size={17} />
+            Create Course
+            </Link>
+        </div>
       </div>
 
       <div className="assignment-overview-grid">
@@ -172,10 +213,7 @@ function InstructorCourses() {
 
           {courses.map((course) => (
 
-            <div
-              className="instructor-course-card"
-              key={course.id}
-            >
+            <div className="instructor-course-card" key={course.id}>
 
               <div className="instructor-course-thumbnail">
                 {course.thumbnail ? (
@@ -225,6 +263,28 @@ function InstructorCourses() {
                     {formatPrice(course.price)}
                   </span>
 
+                </div>
+
+
+                <div className="instructor-course-actions">
+                    <Link
+                        to={`/instructor/courses/${course.id}/edit`}
+                        className="instructor-course-edit-button"
+                    >
+                        <Pencil size={15} />
+                        Edit
+                    </Link>
+
+                    <button
+                        type="button"
+                        className="instructor-course-delete-button"
+                        onClick={() =>
+                        handleDeleteCourse(course.id, course.title)
+                        }
+                    >
+                        <Trash2 size={15} />
+                        Delete
+                    </button>
                 </div>
 
               </div>
