@@ -267,24 +267,46 @@ function InstructorCourses() {
 
 
                 <div className="instructor-course-actions">
-                    <Link
-                        to={`/instructor/courses/${course.id}/edit`}
-                        className="instructor-course-edit-button"
-                    >
-                        <Pencil size={15} />
-                        Edit
-                    </Link>
+                  <Link
+                    to={`/instructor/courses/${course.id}/edit`}
+                    className="instructor-course-edit-button"
+                  >
+                    <Pencil size={15} />
+                    Edit
+                  </Link>
 
-                    <button
-                        type="button"
-                        className="instructor-course-delete-button"
-                        onClick={() =>
-                        handleDeleteCourse(course.id, course.title)
-                        }
+                  <button
+                    type="button"
+                    className="instructor-course-delete-button"
+                    onClick={() =>
+                      handleDeleteCourse(course.id, course.title)
+                    }
+                  >
+                    <Trash2 size={15} />
+                    Delete
+                  </button>
+                </div>
+
+                <div className="instructor-course-curriculum-action">
+                  {course.status === "approved" ? (
+                    <Link
+                      to={`/instructor/courses/${course.id}/curriculum`}
+                      className="instructor-manage-curriculum-button"
                     >
-                        <Trash2 size={15} />
-                        Delete
+                      <Layers3 size={16} />
+                      Manage Curriculum
+                    </Link>
+                  ) : (
+                    <button
+                      type="button"
+                      className="instructor-manage-curriculum-button disabled"
+                      disabled
+                      title="Course approval is required before managing curriculum"
+                    >
+                      <Layers3 size={16} />
+                      Available after approval
                     </button>
+                  )}
                 </div>
 
               </div>

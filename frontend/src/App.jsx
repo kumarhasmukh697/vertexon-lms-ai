@@ -23,6 +23,8 @@ import CourseForm from "./pages/instructor/CourseForm";
 import InstructorAssignments from "./pages/instructor/InstructorAssignments";
 import InstructorAssignmentForm from "./pages/instructor/InstructorAssignmentForm";
 import InstructorAssignmentSubmissions from "./pages/instructor/InstructorAssignmentSubmissions";
+import CourseCurriculum from "./pages/instructor/CourseCurriculum";
+import ModuleLectures from "./pages/instructor/ModuleLectures";
 
 import "./styles/dashboard.css";
 
@@ -69,6 +71,8 @@ function App() {
           <Route path="assignments/create" element={<InstructorAssignmentForm />}/>
           <Route path="assignments/:assignmentId/edit"  element={<InstructorAssignmentForm />}/>
           <Route path="assignments/:assignmentId/submissions" element={<InstructorAssignmentSubmissions />}/>
+          <Route path="courses/:courseId/curriculum" element={<CourseCurriculum />}/>
+          <Route  path="courses/:courseId/modules/:moduleId/lectures"  element={<ModuleLectures />}/>
         </Route>
       </Route>
 

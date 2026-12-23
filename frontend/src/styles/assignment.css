@@ -1687,3 +1687,507 @@
   }
 }
 
+
+
+/* =========================================
+   COURSE CURRICULUM PAGE
+========================================= */
+
+.instructor-course-curriculum-action {
+  margin-top: 12px;
+}
+
+.instructor-manage-curriculum-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #c4b5fd;
+  border-radius: 8px;
+  background: #f5f3ff;
+  color: #6d28d9;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.instructor-manage-curriculum-button:hover {
+  background: #ede9fe;
+}
+
+.instructor-manage-curriculum-button.disabled {
+  border-color: #e2e8f0;
+  background: #f8fafc;
+  color: #94a3b8;
+  cursor: not-allowed;
+}
+
+.instructor-curriculum-page {
+  width: 100%;
+}
+
+.instructor-curriculum-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 25px;
+  padding: 22px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.instructor-curriculum-header h1 {
+  margin: 12px 0 7px;
+  color: #1e293b;
+  font-size: 24px;
+}
+
+.instructor-curriculum-header p {
+  margin: 0;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.instructor-curriculum-count {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 15px;
+  border-radius: 9px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.instructor-curriculum-module-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.instructor-curriculum-module-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 20px;
+  border: 1px solid #e2e8f0;
+  border-radius: 11px;
+  background: #ffffff;
+}
+
+.instructor-curriculum-module-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  background: #eff6ff;
+  color: #2563eb;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.instructor-curriculum-module-info {
+  min-width: 0;
+}
+
+.instructor-curriculum-module-info h3 {
+  margin: 0 0 7px;
+  color: #1e293b;
+  font-size: 15px;
+}
+
+.instructor-curriculum-module-info p {
+  margin: 0 0 9px;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.instructor-curriculum-module-info span {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+@media (max-width: 600px) {
+  .instructor-curriculum-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .instructor-curriculum-module-card {
+    padding: 15px;
+  }
+}
+
+
+
+
+
+
+
+/* =========================================
+   MODULE MANAGEMENT
+========================================= */
+
+.instructor-curriculum-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.instructor-curriculum-add-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.instructor-curriculum-add-button:hover {
+  background: #1d4ed8;
+}
+
+.instructor-curriculum-module-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 19px;
+  border: 1px solid #e2e8f0;
+  border-radius: 11px;
+  background: #ffffff;
+}
+
+.instructor-curriculum-module-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.instructor-curriculum-module-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.instructor-module-edit-button,
+.instructor-module-delete-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 11px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.instructor-module-edit-button {
+  border: 1px solid #bfdbfe;
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.instructor-module-edit-button:hover {
+  background: #dbeafe;
+}
+
+.instructor-module-delete-button {
+  border: 1px solid #fecaca;
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.instructor-module-delete-button:hover {
+  background: #fee2e2;
+}
+
+.instructor-module-delete-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Module form modal */
+
+.instructor-module-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(15, 23, 42, 0.55);
+  overflow-y: auto;
+}
+
+.instructor-module-modal {
+  width: 100%;
+  max-width: 560px;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  padding: 25px;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 20px 60px rgba(15, 23, 42, 0.2);
+}
+
+.instructor-module-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 24px;
+}
+
+.instructor-module-modal-header h2 {
+  margin: 0 0 7px;
+  color: #1e293b;
+  font-size: 21px;
+}
+
+.instructor-module-modal-header p {
+  margin: 0;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.instructor-module-modal-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 35px;
+  height: 35px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 8px;
+  background: #f1f5f9;
+  color: #475569;
+  cursor: pointer;
+}
+
+.instructor-module-modal-close:hover {
+  background: #e2e8f0;
+}
+
+.instructor-module-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 11px;
+  margin-top: 25px;
+  padding-top: 18px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.instructor-module-modal-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.instructor-module-modal-actions button:disabled,
+.instructor-module-modal-close:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 700px) {
+  .instructor-curriculum-header-actions {
+    align-items: stretch;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .instructor-curriculum-module-card {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    padding: 15px;
+  }
+
+  .instructor-curriculum-module-actions {
+    width: 100%;
+    padding-left: 53px;
+  }
+
+  .instructor-module-edit-button,
+  .instructor-module-delete-button {
+    flex: 1;
+  }
+
+  .instructor-module-modal {
+    padding: 19px;
+  }
+}
+
+@media (max-width: 420px) {
+  .instructor-module-modal-actions {
+    flex-direction: column-reverse;
+  }
+
+  .instructor-module-modal-actions button {
+    width: 100%;
+  }
+}
+
+
+
+/* =========================================
+   LECTURE MANAGEMENT
+========================================= */
+
+.instructor-module-lectures-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 11px;
+  border: 1px solid #ddd6fe;
+  border-radius: 7px;
+  background: #f5f3ff;
+  color: #6d28d9;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.instructor-module-lectures-button:hover {
+  background: #ede9fe;
+}
+
+.instructor-lecture-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.instructor-lecture-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 19px;
+  border: 1px solid #e2e8f0;
+  border-radius: 11px;
+  background: #ffffff;
+}
+
+.instructor-lecture-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.instructor-lecture-info h3 {
+  margin: 0 0 7px;
+  color: #1e293b;
+  font-size: 15px;
+}
+
+.instructor-lecture-info p {
+  margin: 0 0 10px;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.instructor-lecture-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  color: #64748b;
+  font-size: 11px;
+}
+
+.instructor-lecture-file-badge,
+.instructor-lecture-preview-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.instructor-lecture-file-badge {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.instructor-lecture-preview-badge {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.instructor-lecture-modal {
+  max-width: 650px;
+}
+
+.instructor-lecture-modal input[type="file"] {
+  width: 100%;
+  padding: 10px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 8px;
+  background: #f8fafc;
+  color: #475569;
+  font-size: 12px;
+  box-sizing: border-box;
+}
+
+.instructor-lecture-existing-file,
+.instructor-lecture-selected-file {
+  display: block;
+  margin-top: 5px;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.instructor-lecture-existing-file {
+  color: #64748b;
+}
+
+.instructor-lecture-selected-file {
+  color: #15803d;
+  font-weight: 600;
+}
+
+@media (max-width: 700px) {
+  .instructor-lecture-card {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    padding: 15px;
+  }
+
+  .instructor-lecture-info {
+    width: calc(100% - 55px);
+  }
+
+  .instructor-lecture-card .instructor-curriculum-module-actions {
+    width: 100%;
+    padding-left: 53px;
+  }
+
+  .instructor-lecture-card .instructor-curriculum-module-actions button {
+    flex: 1;
+  }
+
+  .instructor-lecture-card .instructor-module-lectures-button {
+    flex: 1;
+  }
+}

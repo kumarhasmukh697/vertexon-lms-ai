@@ -109,3 +109,75 @@ export const deleteCourse = async (courseId) => {
   const response = await api.delete(`courses/${courseId}/`);
   return response.data;
 };
+
+
+
+// Create a module inside a course.
+export const createCourseModule = async (courseId, moduleData) => {
+  const response = await api.post(
+    `courses/${courseId}/modules/`,
+    moduleData
+  );
+
+  return response.data;
+};
+
+// Update an existing module.
+export const updateCourseModule = async (moduleId, moduleData) => {
+  const response = await api.patch(
+    `courses/modules/${moduleId}/`,
+    moduleData
+  );
+
+  return response.data;
+};
+
+// Delete an existing module.
+export const deleteCourseModule = async (moduleId) => {
+  const response = await api.delete(
+    `courses/modules/${moduleId}/`
+  );
+
+  return response.data;
+};
+
+
+
+
+// Fetch details of an individual module.
+export const getCourseModule = async (moduleId) => {
+  const response = await api.get(
+    `courses/modules/${moduleId}/`
+  );
+
+  return response.data;
+};
+
+// Create a lecture inside a module.
+export const createModuleLecture = async (moduleId, formData) => {
+  const response = await api.post(
+    `courses/modules/${moduleId}/lectures/`,
+    formData
+  );
+
+  return response.data;
+};
+
+// Update an existing lecture.
+export const updateModuleLecture = async (lectureId, formData) => {
+  const response = await api.patch(
+    `courses/lectures/${lectureId}/`,
+    formData
+  );
+
+  return response.data;
+};
+
+// Delete an existing lecture.
+export const deleteModuleLecture = async (lectureId) => {
+  const response = await api.delete(
+    `courses/lectures/${lectureId}/`
+  );
+
+  return response.data;
+};
