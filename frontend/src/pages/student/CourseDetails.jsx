@@ -22,10 +22,14 @@ import {
   enrollInCourse,
 } from "../../services/courseService";
 
+
 import { getMyEnrollments } from "../../services/enrollmentService";
+import { useAuth } from "../../context/AuthContext";
+import CourseReviews from "../../components/CourseReviews";
 
 function CourseDetails() {
   const { courseId } = useParams();
+  const { user } = useAuth();
 
   const [course, setCourse] = useState(null);
   const [modules, setModules] = useState([]);
@@ -286,6 +290,8 @@ function CourseDetails() {
             <p>The instructor hasn't added course content.</p>
           </div>
         ) : (
+
+          
           <div className="course-modules-list">
 
             {modules.map((module, index) => (
@@ -381,6 +387,13 @@ function CourseDetails() {
         )}
 
       </section>
+
+      {/* Course Reviews and Ratings */}
+      <CourseReviews
+        courseId={courseId}
+        enrolled={enrolled}
+        user={user}
+      />
 
     </div>
   );

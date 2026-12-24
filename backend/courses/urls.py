@@ -1,6 +1,6 @@
 from django.urls import path
 from .views import ( CategoryListCreateView, CourseListCreateView, CourseDetailView, CourseApprovalView,  ModuleListCreateView, ModuleDetailView, LectureListCreateView, LectureDetailView, LectureMediaAccessView,
-    ProtectedLectureMediaView,)
+    ProtectedLectureMediaView, CourseReviewListCreateView, CourseReviewDetailView)
 
 
 
@@ -32,5 +32,14 @@ urlpatterns = [
     path('lectures/<uuid:lecture_id>/video/', ProtectedLectureMediaView.as_view(),{'media_type': 'video'}, name='lecture-video'),
 
     path('lectures/<uuid:lecture_id>/pdf/', ProtectedLectureMediaView.as_view(), {'media_type': 'pdf'}, name='lecture-pdf'),
+
+
+
+    # Course Review URLs
+    path('<uuid:course_id>/reviews/', CourseReviewListCreateView.as_view(), name='course-review-list-create'),
+    path('reviews/<uuid:pk>/', CourseReviewDetailView.as_view(), name='course-review-detail'),
     
 ]
+
+
+

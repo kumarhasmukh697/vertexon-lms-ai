@@ -1,0 +1,486 @@
+
+.course-reviews-section {
+  margin-top: 35px;
+  padding: 28px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+}
+
+.course-reviews-heading {
+  margin-bottom: 25px;
+}
+
+.course-reviews-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #7c3aed;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.course-reviews-heading h2 {
+  margin: 9px 0 5px;
+  color: #1e293b;
+  font-size: 23px;
+}
+
+.course-reviews-heading p {
+  margin: 0;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.course-rating-summary {
+  display: flex;
+  align-items: center;
+  gap: 55px;
+  padding: 22px;
+  background: #f8fafc;
+  border-radius: 12px;
+}
+
+.course-rating-main {
+  min-width: 150px;
+  text-align: center;
+}
+
+.course-rating-main h3 {
+  margin: 0 0 5px;
+  color: #1e293b;
+  font-size: 42px;
+}
+
+.course-rating-main p {
+  margin: 7px 0 0;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.course-review-stars {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.course-rating-main .course-review-stars {
+  justify-content: center;
+}
+
+.course-review-star {
+  display: inline-flex;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #cbd5e1;
+}
+
+.course-review-star.active {
+  color: #f59e0b;
+}
+
+.course-review-star:disabled {
+  cursor: default;
+}
+
+.course-review-star:not(:disabled) {
+  cursor: pointer;
+}
+
+.course-rating-breakdown {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.course-rating-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.course-rating-row > span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  width: 30px;
+  color: #64748b;
+}
+
+.course-rating-row > span:first-child svg {
+  color: #f59e0b;
+}
+
+.course-rating-track {
+  flex: 1;
+  height: 7px;
+  overflow: hidden;
+  background: #e2e8f0;
+  border-radius: 10px;
+}
+
+.course-rating-fill {
+  height: 100%;
+  background: #f59e0b;
+  border-radius: 10px;
+}
+
+.course-review-form {
+  margin-top: 25px;
+  padding: 23px;
+  border: 1px solid #ddd6fe;
+  border-radius: 12px;
+  background: #faf9ff;
+}
+
+.course-review-form h3 {
+  margin: 0 0 7px;
+  color: #1e293b;
+  font-size: 17px;
+}
+
+.course-review-form > p {
+  margin: 0 0 13px;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.course-review-form > label {
+  display: block;
+  margin: 18px 0 8px;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.course-review-form textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  outline: none;
+  resize: vertical;
+  font: inherit;
+  font-size: 13px;
+}
+
+.course-review-form textarea:focus {
+  border-color: #7c3aed;
+  box-shadow: 0 0 0 3px #7c3aed18;
+}
+
+.course-review-form-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 13px;
+}
+
+.course-review-form-footer > span {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.course-review-form-footer button,
+.course-review-owner-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 13px;
+  border: none;
+  border-radius: 7px;
+  background: #6d28d9;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.course-review-form-footer button:disabled,
+.course-review-owner-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.course-review-form-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.course-review-form-footer .course-review-cancel {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.course-review-success,
+.course-review-error {
+  margin-top: 15px;
+  padding: 11px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.course-review-success {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.course-review-error {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.course-review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 25px;
+}
+
+.course-review-card {
+  padding: 18px 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.course-review-card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.course-review-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 39px;
+  height: 39px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #ede9fe;
+  color: #6d28d9;
+  font-weight: 700;
+}
+
+.course-review-author {
+  flex: 1;
+}
+
+.course-review-author h4 {
+  margin: 0 0 4px;
+  color: #1e293b;
+  font-size: 13px;
+}
+
+.course-review-author span {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.course-review-card-rating {
+  margin-left: auto;
+}
+
+.course-review-comment {
+  margin: 13px 0 10px 51px;
+  color: #475569;
+  font-size: 13px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.course-review-owner-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.course-review-owner-actions button {
+  padding: 7px 10px;
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.course-review-owner-actions button:last-child {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.course-review-empty {
+  padding: 25px;
+  text-align: center;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.course-review-empty h3 {
+  color: #334155;
+}
+
+@media (max-width: 600px) {
+  .course-reviews-section {
+    padding: 17px;
+  }
+
+  .course-rating-summary {
+    gap: 20px;
+    padding: 16px;
+  }
+
+  .course-rating-main {
+    min-width: 105px;
+  }
+
+  .course-rating-main h3 {
+    font-size: 34px;
+  }
+
+  .course-review-card-header {
+    flex-wrap: wrap;
+  }
+
+  .course-review-card-rating {
+    width: 100%;
+    margin-left: 51px;
+  }
+
+  .course-review-comment {
+    margin-left: 0;
+  }
+
+  .course-review-form-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .course-review-form-footer > div {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+  }
+}
+
+
+
+
+
+/* =========================================
+   COURSE REVIEWS - DARK THEME
+========================================= */
+
+html[data-theme="dark"] .course-reviews-section {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+/* Section heading */
+html[data-theme="dark"] .course-reviews-heading h2,
+html[data-theme="dark"] .course-rating-main h3,
+html[data-theme="dark"] .course-review-form h3,
+html[data-theme="dark"] .course-review-author h4,
+html[data-theme="dark"] .course-review-empty h3 {
+  color: var(--text-primary);
+}
+
+html[data-theme="dark"] .course-reviews-heading p,
+html[data-theme="dark"] .course-rating-main p,
+html[data-theme="dark"] .course-rating-row,
+html[data-theme="dark"] .course-rating-row > span:first-child,
+html[data-theme="dark"] .course-review-form > p,
+html[data-theme="dark"] .course-review-author span,
+html[data-theme="dark"] .course-review-comment,
+html[data-theme="dark"] .course-review-empty {
+  color: var(--text-secondary);
+}
+
+/* Rating summary */
+html[data-theme="dark"] .course-rating-summary {
+  background: var(--surface-secondary);
+}
+
+html[data-theme="dark"] .course-rating-track {
+  background: var(--border);
+}
+
+/* Review form */
+html[data-theme="dark"] .course-review-form {
+  background: #211b36;
+  border-color: #49366e;
+}
+
+html[data-theme="dark"] .course-review-form > label {
+  color: var(--text-primary);
+}
+
+html[data-theme="dark"] .course-review-form textarea {
+  background: var(--surface-secondary);
+  border-color: var(--border);
+  color: var(--text-primary);
+}
+
+html[data-theme="dark"] .course-review-form textarea::placeholder {
+  color: var(--text-muted);
+}
+
+html[data-theme="dark"] .course-review-form textarea:focus {
+  border-color: var(--accent-purple);
+}
+
+/* Character count */
+html[data-theme="dark"] .course-review-form-footer > span {
+  color: var(--text-muted);
+}
+
+/* Cancel button */
+html[data-theme="dark"] .course-review-form-footer .course-review-cancel {
+  background: var(--surface-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+}
+
+/* Review messages */
+html[data-theme="dark"] .course-review-success {
+  background: #123b2b;
+  color: #4ade80;
+}
+
+html[data-theme="dark"] .course-review-error {
+  background: #451f27;
+  color: #f87171;
+}
+
+/* Individual review */
+html[data-theme="dark"] .course-review-card {
+  border-bottom-color: var(--border);
+}
+
+html[data-theme="dark"] .course-review-avatar {
+  background: #312454;
+  color: #c4b5fd;
+}
+
+/* Review edit and delete actions */
+html[data-theme="dark"] .course-review-owner-actions button {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+html[data-theme="dark"] .course-review-owner-actions button:last-child {
+  background: #451f27;
+  color: #f87171;
+}
+
+/* Review section label */
+html[data-theme="dark"] .course-reviews-label {
+  color: var(--accent-purple);
+}

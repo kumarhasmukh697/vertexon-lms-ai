@@ -91,3 +91,29 @@ class Lecture(models.Model):
     def __str__(self):
         return self.title
 
+
+
+
+
+
+class CourseReview(models.Model):
+
+    id = models.UUIDField( primary_key=True, default=uuid.uuid4, editable=False)
+    course = models.ForeignKey( Course, on_delete=models.CASCADE, related_name='reviews')
+    student = models.ForeignKey( settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='course_reviews')
+    rating = models.PositiveSmallIntegerField()
+    comment = models.TextField( blank=True, max_length=2000)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ['-created_at']
+        constraints = [
+            models.UniqueConstraint(
+                fields=['course', 'student'],
+                name='unique_student_course_review'
+            )
+        ]
+
+    def __str__(self):
+        return f"{self.student} - {self.course.title} ({self.rating}/5)"

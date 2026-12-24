@@ -94,3 +94,59 @@ img {
 #root {
   min-height: 100vh;
 }
+
+
+
+
+/* =========================================
+   DARK THEME - GLOBAL DESIGN TOKENS
+========================================= */
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Brand */
+  --primary: #60A5FA;
+  --primary-dark: #3B82F6;
+  --primary-light: #1E3A5F;
+
+  /* AI Tutor */
+  --accent-purple: #A78BFA;
+  --accent-purple-light: #312454;
+
+  /* Backgrounds */
+  --background: #0B1120;
+  --surface: #151F32;
+  --surface-secondary: #1E293B;
+
+  /* Text */
+  --text-primary: #F1F5F9;
+  --text-secondary: #A7B4C8;
+  --text-muted: #8493A8;
+
+  /* Borders */
+  --border: #29364B;
+
+  /* Status */
+  --success: #4ADE80;
+  --warning: #FBBF24;
+  --danger: #F87171;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* Global theme transition */
+
+body,
+.sidebar,
+.topbar,
+.dashboard-content,
+.catalog-course-card,
+.stat-card {
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}

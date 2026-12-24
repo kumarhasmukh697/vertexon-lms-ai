@@ -10,6 +10,7 @@ import {
   User,
   CheckCircle,
   RefreshCw,
+  Star,
 } from "lucide-react";
 
 import {
@@ -330,6 +331,27 @@ function CourseCatalog() {
                   <div className="catalog-instructor">
                     <User size={15} />
                     <span>{course.instructor_name}</span>
+                  </div>
+
+                  <div className="catalog-course-rating">
+                    <Star
+                      size={16}
+                      fill="#FBBF24"
+                      color="#FBBF24"
+                    />
+
+                    {course.average_rating !== null &&
+                    course.average_rating !== undefined ? (
+                      <>
+                        <strong>{Number(course.average_rating).toFixed(1)}</strong>
+                        <span>
+                          ({course.total_reviews}{" "}
+                          {course.total_reviews === 1 ? "review" : "reviews"})
+                        </span>
+                      </>
+                    ) : (
+                      <span>No reviews yet</span>
+                    )}
                   </div>
 
                   <div className="catalog-course-footer">

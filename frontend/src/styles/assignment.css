@@ -2191,3 +2191,360 @@
     flex: 1;
   }
 }
+
+
+
+/* Course Catalog Rating */
+
+.catalog-course-rating {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 12px;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.catalog-course-rating strong {
+  color: #1e293b;
+  font-weight: 700;
+}
+
+.catalog-course-rating span {
+  color: #64748b;
+}
+
+
+
+
+
+
+/* =========================================
+   VERTEXON LMS - ASSIGNMENT DARK THEME
+========================================= */
+
+html[data-theme="dark"] .assignment-page-header h1,
+html[data-theme="dark"] .assignment-overview-card h3,
+html[data-theme="dark"] .assignment-card h3,
+html[data-theme="dark"] .assignment-empty-state h3,
+html[data-theme="dark"] .instructor-courses-header h1,
+html[data-theme="dark"] .instructor-course-content h3,
+html[data-theme="dark"] .instructor-assignment-header h1,
+html[data-theme="dark"] .instructor-assignment-card h3,
+html[data-theme="dark"] .instructor-assignment-empty h3,
+html[data-theme="dark"] .instructor-assignment-form-heading h1,
+html[data-theme="dark"] .course-form-heading h1,
+html[data-theme="dark"] .instructor-submissions-heading h1,
+html[data-theme="dark"] .instructor-submission-student h3,
+html[data-theme="dark"] .instructor-grading-heading h4,
+html[data-theme="dark"] .instructor-curriculum-header h1,
+html[data-theme="dark"] .instructor-curriculum-module-info h3,
+html[data-theme="dark"] .instructor-module-modal-header h2,
+html[data-theme="dark"] .instructor-lecture-info h3,
+html[data-theme="dark"] .catalog-course-rating strong {
+  color: var(--text-primary);
+}
+
+/* Main text and descriptions */
+html[data-theme="dark"] .assignment-page-header p,
+html[data-theme="dark"] .assignment-overview-card p,
+html[data-theme="dark"] .assignment-description,
+html[data-theme="dark"] .assignment-card-meta span,
+html[data-theme="dark"] .assignment-material-note,
+html[data-theme="dark"] .assignment-empty-state p,
+html[data-theme="dark"] .assignment-loading p,
+html[data-theme="dark"] .instructor-courses-header p,
+html[data-theme="dark"] .instructor-course-description,
+html[data-theme="dark"] .instructor-course-meta span,
+html[data-theme="dark"] .instructor-assignment-header p,
+html[data-theme="dark"] .instructor-assignment-course,
+html[data-theme="dark"] .instructor-assignment-description,
+html[data-theme="dark"] .instructor-assignment-meta div,
+html[data-theme="dark"] .instructor-assignment-loading,
+html[data-theme="dark"] .instructor-assignment-empty p,
+html[data-theme="dark"] .instructor-assignment-form-heading p,
+html[data-theme="dark"] .instructor-assignment-back,
+html[data-theme="dark"] .instructor-assignment-upload span,
+html[data-theme="dark"] .instructor-assignment-upload small,
+html[data-theme="dark"] .instructor-assignment-selected-file,
+html[data-theme="dark"] .instructor-submissions-heading p,
+html[data-theme="dark"] .instructor-submissions-heading span,
+html[data-theme="dark"] .instructor-submission-student p,
+html[data-theme="dark"] .instructor-submission-date,
+html[data-theme="dark"] .instructor-submission-content h4,
+html[data-theme="dark"] .instructor-grading-marks label,
+html[data-theme="dark"] .instructor-grading-feedback label,
+html[data-theme="dark"] .instructor-curriculum-header p,
+html[data-theme="dark"] .instructor-curriculum-module-info p,
+html[data-theme="dark"] .instructor-curriculum-module-info span,
+html[data-theme="dark"] .instructor-module-modal-header p,
+html[data-theme="dark"] .instructor-lecture-info p,
+html[data-theme="dark"] .instructor-lecture-meta,
+html[data-theme="dark"] .instructor-lecture-existing-file,
+html[data-theme="dark"] .catalog-course-rating {
+  color: var(--text-secondary);
+}
+
+/* Main cards and panels */
+html[data-theme="dark"] .assignment-overview-card,
+html[data-theme="dark"] .assignment-card,
+html[data-theme="dark"] .assignment-empty-state,
+html[data-theme="dark"] .instructor-course-card,
+html[data-theme="dark"] .instructor-assignment-card,
+html[data-theme="dark"] .instructor-assignment-empty,
+html[data-theme="dark"] .instructor-assignment-form,
+html[data-theme="dark"] .course-form-card,
+html[data-theme="dark"] .instructor-submissions-heading,
+html[data-theme="dark"] .instructor-submission-card,
+html[data-theme="dark"] .instructor-curriculum-header,
+html[data-theme="dark"] .instructor-curriculum-module-card,
+html[data-theme="dark"] .instructor-module-modal,
+html[data-theme="dark"] .instructor-lecture-card {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+/* Secondary content panels */
+html[data-theme="dark"] .instructor-submission-text,
+html[data-theme="dark"] .instructor-grading-form,
+html[data-theme="dark"] .instructor-assignment-upload,
+html[data-theme="dark"] .course-thumbnail-input,
+html[data-theme="dark"] .instructor-lecture-modal input[type="file"] {
+  background: var(--surface-secondary);
+  border-color: var(--border);
+  color: var(--text-secondary);
+}
+
+/* Form labels */
+html[data-theme="dark"] .instructor-assignment-field > label,
+html[data-theme="dark"] .course-form-field label {
+  color: var(--text-primary);
+}
+
+/* Form inputs */
+html[data-theme="dark"] .instructor-assignment-field input:not([type="checkbox"]),
+html[data-theme="dark"] .instructor-assignment-field select,
+html[data-theme="dark"] .instructor-assignment-field textarea,
+html[data-theme="dark"] .course-form-field input,
+html[data-theme="dark"] .course-form-field textarea,
+html[data-theme="dark"] .course-form-field select,
+html[data-theme="dark"] .instructor-grading-marks input,
+html[data-theme="dark"] .instructor-grading-feedback textarea {
+  background: var(--surface-secondary);
+  border-color: var(--border);
+  color: var(--text-primary);
+}
+
+html[data-theme="dark"] .instructor-assignment-field input::placeholder,
+html[data-theme="dark"] .instructor-assignment-field textarea::placeholder,
+html[data-theme="dark"] .course-form-field input::placeholder,
+html[data-theme="dark"] .course-form-field textarea::placeholder,
+html[data-theme="dark"] .instructor-grading-feedback textarea::placeholder {
+  color: var(--text-muted);
+}
+
+/* Form focus */
+html[data-theme="dark"] .instructor-assignment-field input:focus,
+html[data-theme="dark"] .instructor-assignment-field select:focus,
+html[data-theme="dark"] .instructor-assignment-field textarea:focus,
+html[data-theme="dark"] .course-form-field input:focus,
+html[data-theme="dark"] .course-form-field select:focus,
+html[data-theme="dark"] .course-form-field textarea:focus,
+html[data-theme="dark"] .instructor-grading-marks input:focus,
+html[data-theme="dark"] .instructor-grading-feedback textarea:focus {
+  border-color: var(--primary);
+}
+
+/* Buttons */
+html[data-theme="dark"] .assignment-refresh-button,
+html[data-theme="dark"] .instructor-assignment-cancel,
+html[data-theme="dark"] .course-cancel-button {
+  background: var(--surface-secondary);
+  border-color: var(--border);
+  color: var(--text-primary);
+}
+
+html[data-theme="dark"] .assignment-refresh-button:hover,
+html[data-theme="dark"] .instructor-assignment-cancel:hover,
+html[data-theme="dark"] .course-cancel-button:hover {
+  background: var(--surface);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+html[data-theme="dark"] .instructor-assignment-back {
+  color: var(--text-secondary);
+}
+
+/* Publish option */
+html[data-theme="dark"] .instructor-assignment-publish-option {
+  background: var(--primary-light);
+  border-color: var(--border);
+}
+
+html[data-theme="dark"] .instructor-assignment-publish-option strong {
+  color: var(--text-primary);
+}
+
+html[data-theme="dark"] .instructor-assignment-publish-option small {
+  color: var(--text-secondary);
+}
+
+/* Submission and grading */
+html[data-theme="dark"] .instructor-submission-file {
+  border-color: var(--border);
+}
+
+html[data-theme="dark"] .instructor-submission-file > div {
+  color: var(--text-secondary);
+}
+
+html[data-theme="dark"] .instructor-grading-heading h4,
+html[data-theme="dark"] .instructor-submission-content h4 {
+  color: var(--text-primary);
+}
+
+/* Curriculum and module modal */
+html[data-theme="dark"] .instructor-module-modal-close {
+  background: var(--surface-secondary);
+  color: var(--text-primary);
+}
+
+html[data-theme="dark"] .instructor-module-modal-close:hover {
+  background: var(--border);
+}
+
+html[data-theme="dark"] .instructor-module-modal-actions {
+  border-color: var(--border);
+}
+
+/* Borders and separators */
+html[data-theme="dark"] .instructor-course-meta,
+html[data-theme="dark"] .instructor-assignment-meta,
+html[data-theme="dark"] .instructor-assignment-card-actions,
+html[data-theme="dark"] .instructor-course-actions,
+html[data-theme="dark"] .instructor-assignment-form-actions,
+html[data-theme="dark"] .course-form-heading,
+html[data-theme="dark"] .course-form-actions {
+  border-color: var(--border);
+}
+
+/* Course and assignment icons */
+html[data-theme="dark"] .assignment-overview-card > svg,
+html[data-theme="dark"] .assignment-card-icon,
+html[data-theme="dark"] .instructor-course-placeholder,
+html[data-theme="dark"] .instructor-assignment-empty-icon,
+html[data-theme="dark"] .instructor-submission-avatar,
+html[data-theme="dark"] .course-form-icon {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+/* Preserve readable coloured status indicators */
+html[data-theme="dark"] .assignment-deadline-badge.upcoming,
+html[data-theme="dark"] .instructor-assignment-total,
+html[data-theme="dark"] .instructor-curriculum-count,
+html[data-theme="dark"] .instructor-submission-count {
+  background: var(--primary-light);
+  color: var(--primary);
+  border-color: var(--border);
+}
+
+html[data-theme="dark"] .instructor-course-status.draft,
+html[data-theme="dark"] .instructor-assignment-status.draft {
+  background: var(--surface-secondary);
+  color: var(--text-secondary);
+}
+
+html[data-theme="dark"] .instructor-course-status.pending,
+html[data-theme="dark"] .instructor-submission-status.submitted {
+  background: #422b16;
+  color: #fbbf24;
+}
+
+html[data-theme="dark"] .instructor-course-status.approved,
+html[data-theme="dark"] .instructor-assignment-status.published,
+html[data-theme="dark"] .instructor-submission-status.graded {
+  background: #123b2b;
+  color: #4ade80;
+}
+
+html[data-theme="dark"] .instructor-course-status.rejected,
+html[data-theme="dark"] .assignment-deadline-badge.overdue {
+  background: #451f27;
+  color: #f87171;
+}
+
+/* Edit, delete and management buttons */
+html[data-theme="dark"] .instructor-assignment-edit-button,
+html[data-theme="dark"] .instructor-course-edit-button,
+html[data-theme="dark"] .instructor-manage-curriculum-button,
+html[data-theme="dark"] .instructor-module-edit-button,
+html[data-theme="dark"] .instructor-module-lectures-button,
+html[data-theme="dark"] .instructor-assignment-view-button {
+  background: var(--primary-light);
+  border-color: var(--border);
+  color: var(--primary);
+}
+
+html[data-theme="dark"] .instructor-assignment-edit-button:hover,
+html[data-theme="dark"] .instructor-course-edit-button:hover,
+html[data-theme="dark"] .instructor-manage-curriculum-button:hover,
+html[data-theme="dark"] .instructor-module-edit-button:hover,
+html[data-theme="dark"] .instructor-module-lectures-button:hover,
+html[data-theme="dark"] .instructor-assignment-view-button:hover {
+  background: var(--surface-secondary);
+}
+
+html[data-theme="dark"] .instructor-assignment-delete-button,
+html[data-theme="dark"] .instructor-course-delete-button,
+html[data-theme="dark"] .instructor-module-delete-button {
+  background: #451f27;
+  border-color: #71313c;
+  color: #f87171;
+}
+
+html[data-theme="dark"] .instructor-assignment-delete-button:hover,
+html[data-theme="dark"] .instructor-course-delete-button:hover,
+html[data-theme="dark"] .instructor-module-delete-button:hover {
+  background: #57232d;
+}
+
+/* Error and success messages */
+html[data-theme="dark"] .instructor-assignment-error,
+html[data-theme="dark"] .instructor-assignment-form-error,
+html[data-theme="dark"] .instructor-grading-error {
+  background: #451f27;
+  border-color: #71313c;
+  color: #f87171;
+}
+
+html[data-theme="dark"] .instructor-grading-success {
+  background: #123b2b;
+  border-color: #1d6545;
+  color: #4ade80;
+}
+
+/* Disabled controls */
+html[data-theme="dark"] .instructor-manage-curriculum-button.disabled {
+  background: var(--surface-secondary);
+  border-color: var(--border);
+  color: var(--text-muted);
+}
+
+/* Lecture file badges */
+html[data-theme="dark"] .instructor-lecture-file-badge {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+html[data-theme="dark"] .instructor-lecture-preview-badge {
+  background: #123b2b;
+  color: #4ade80;
+}
+
+/* Loading indicators */
+html[data-theme="dark"] .assignment-spin,
+html[data-theme="dark"] .instructor-spin {
+  color: var(--primary);
+}

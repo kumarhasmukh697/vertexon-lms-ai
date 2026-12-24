@@ -1,9 +1,19 @@
 
-import { Search, Bell, ChevronDown } from "lucide-react";
+
+import {
+  Search,
+  Bell,
+  ChevronDown,
+  Sun,
+  Moon,
+} from "lucide-react";
+
 import { useAuth } from "../../context/AuthContext";
+import { useTheme } from "../../context/ThemeContext";
 
 function Topbar({ title = "Dashboard" }) {
   const { user } = useAuth();
+  const { theme, toggleTheme } = useTheme();
 
   const role = user?.role?.toLowerCase() || "student";
 
@@ -38,6 +48,30 @@ function Topbar({ title = "Dashboard" }) {
           />
         </div>
 
+        {/* Theme Toggle */}
+        <button
+          type="button"
+          className="topbar-icon-button theme-toggle-button"
+          onClick={toggleTheme}
+          aria-label={
+            theme === "light"
+              ? "Switch to dark theme"
+              : "Switch to light theme"
+          }
+          title={
+            theme === "light"
+              ? "Switch to dark theme"
+              : "Switch to light theme"
+          }
+        >
+          {theme === "light" ? (
+            <Moon size={20} />
+          ) : (
+            <Sun size={20} />
+          )}
+        </button>
+
+        {/* Notifications */}
         <button
           className="topbar-icon-button"
           aria-label="Notifications"
@@ -46,6 +80,7 @@ function Topbar({ title = "Dashboard" }) {
           <span className="notification-dot" />
         </button>
 
+        {/* Profile */}
         <button className="profile-button">
           <div className="profile-avatar">
             {avatarLetter}

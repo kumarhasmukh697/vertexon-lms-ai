@@ -1554,3 +1554,218 @@
     padding: 19px;
   }
 }
+
+
+
+/* Theme Toggle Button */
+
+.theme-toggle-button {
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.theme-toggle-button:hover {
+  transform: rotate(12deg);
+}
+
+
+
+
+
+
+
+
+/* =========================================
+   DARK THEME - DASHBOARD OVERRIDES
+========================================= */
+
+/* Main dashboard surfaces */
+
+html[data-theme="dark"] .dashboard-layout,
+html[data-theme="dark"] .dashboard-main,
+html[data-theme="dark"] .dashboard-content,
+html[data-theme="dark"] .student-dashboard {
+  background: var(--background);
+  color: var(--text-primary);
+}
+
+/* Sidebar */
+
+html[data-theme="dark"] .sidebar {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+html[data-theme="dark"] .sidebar-link {
+  color: var(--text-secondary);
+}
+
+html[data-theme="dark"] .sidebar-link:hover,
+html[data-theme="dark"] .sidebar-link.active {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+/* Topbar */
+
+html[data-theme="dark"] .topbar {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+html[data-theme="dark"] .topbar-icon-button,
+html[data-theme="dark"] .profile-button {
+  color: var(--text-primary);
+}
+
+html[data-theme="dark"] .profile-info strong,
+html[data-theme="dark"] .topbar-title h2 {
+  color: var(--text-primary);
+}
+
+/* Enrolled courses */
+
+html[data-theme="dark"] .enrolled-course-card {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+html[data-theme="dark"] .course-card-content h3 {
+  color: var(--text-primary);
+}
+
+html[data-theme="dark"] .course-card-content p,
+html[data-theme="dark"] .course-progress-label {
+  color: var(--text-secondary);
+}
+
+html[data-theme="dark"] .course-progress {
+  background: var(--surface-secondary);
+}
+
+/* Course catalog */
+
+html[data-theme="dark"] .catalog-course-card,
+html[data-theme="dark"] .catalog-heading,
+html[data-theme="dark"] .catalog-controls {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+html[data-theme="dark"] .catalog-course-content h3,
+html[data-theme="dark"] .catalog-price,
+html[data-theme="dark"] .catalog-results-heading h2 {
+  color: var(--text-primary);
+}
+
+html[data-theme="dark"] .catalog-description,
+html[data-theme="dark"] .catalog-instructor {
+  color: var(--text-secondary);
+}
+
+html[data-theme="dark"] .catalog-filter-row select,
+html[data-theme="dark"] .catalog-search input {
+  background: var(--surface);
+  color: var(--text-primary);
+  border-color: var(--border);
+}
+
+html[data-theme="dark"] .catalog-difficulty {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+html[data-theme="dark"] .catalog-course-footer {
+  border-color: var(--border);
+}
+
+/* Course details */
+
+html[data-theme="dark"] .course-details-hero,
+html[data-theme="dark"] .course-module-card {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+html[data-theme="dark"] .course-module-header {
+  color: var(--text-primary);
+}
+
+html[data-theme="dark"] .module-lecture:hover {
+  background: var(--surface-secondary);
+}
+
+/* Quiz pages */
+
+html[data-theme="dark"] .quiz-overview-card,
+html[data-theme="dark"] .quiz-card,
+html[data-theme="dark"] .quiz-empty-state,
+html[data-theme="dark"] .quiz-loading {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+html[data-theme="dark"] .quiz-page-header h1,
+html[data-theme="dark"] .quiz-overview-card h3,
+html[data-theme="dark"] .quiz-card h3,
+html[data-theme="dark"] .quiz-empty-state h3 {
+  color: var(--text-primary);
+}
+
+html[data-theme="dark"] .quiz-page-header p,
+html[data-theme="dark"] .quiz-overview-card p,
+html[data-theme="dark"] .quiz-card > p,
+html[data-theme="dark"] .quiz-card-meta,
+html[data-theme="dark"] .quiz-empty-state {
+  color: var(--text-secondary);
+}
+
+html[data-theme="dark"] .quiz-refresh-button {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text-primary);
+}
+
+/* Empty states */
+
+html[data-theme="dark"] .empty-courses {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text-primary);
+}
+
+html[data-theme="dark"] .empty-courses h3 {
+  color: var(--text-primary);
+}
+
+html[data-theme="dark"] .empty-courses p {
+  color: var(--text-secondary);
+}
+
+/* Course status */
+
+html[data-theme="dark"] .catalog-enrolled-button {
+  background: #163B2B;
+  color: #86EFAC;
+}
+
+html[data-theme="dark"] .course-status.completed {
+  background: #163B2B;
+  color: #86EFAC;
+}
+
+/* Search fields */
+
+html[data-theme="dark"] .topbar-search,
+html[data-theme="dark"] .my-courses-search {
+  background: var(--background);
+  border-color: var(--border);
+}
+
+html[data-theme="dark"] input,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] select {
+  color-scheme: dark;
+}

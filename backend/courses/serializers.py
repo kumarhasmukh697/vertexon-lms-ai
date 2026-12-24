@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import Category, Course, Module, Lecture
+from .models import Category, Course, Module, Lecture, CourseReview
 
 
 
@@ -17,13 +17,17 @@ class CourseSerializer(serializers.ModelSerializer):
     instructor_name = serializers.CharField( source='instructor.full_name', read_only=True)
     category_name = serializers.CharField( source='category.name', read_only=True)
 
+    average_rating = serializers.FloatField(read_only=True)
+    total_reviews = serializers.IntegerField(read_only=True)
+
     class Meta:
         model = Course
         fields = [ 'id', 'instructor', 'instructor_name', 'category', 'category_name', 'title',
             'description', 'thumbnail', 'difficulty', 'price', 'status', 'created_at', 'updated_at',
+            'average_rating', 'total_reviews', 'created_at', 'updated_at'
         ]
 
-        read_only_fields = [ 'id', 'instructor', 'instructor_name', 'category_name', 'status', 'created_at', 'updated_at',]
+        read_only_fields = [ 'id', 'instructor', 'instructor_name', 'category_name', 'status', 'average_rating', 'total_reviews', 'created_at', 'updated_at',]
 
 
 
@@ -88,3 +92,48 @@ class LectureSerializer(serializers.ModelSerializer):
 
     def get_has_pdf_material(self, obj):
         return bool(obj.pdf_material)
+
+
+
+
+
+
+
+
+class CourseReviewSerializer(serializers.ModelSerializer):
+
+    student_name = serializers.CharField(
+        source='student.full_name',
+        read_only=True
+    )
+
+    class Meta:
+        model = CourseReview
+
+        fields = [
+            'id',
+            'course',
+            'student',
+            'student_name',
+            'rating',
+            'comment',
+            'created_at',
+            'updated_at',
+        ]
+
+        read_only_fields = [
+            'id',
+            'course',
+            'student',
+            'student_name',
+            'created_at',
+            'updated_at',
+        ]
+
+    def validate_rating(self, value):
+        if value < 1 or value > 5:
+            raise serializers.ValidationError(
+                "Rating must be between 1 and 5."
+            )
+
+        return value

@@ -1,9 +1,10 @@
 from rest_framework import generics
+from django.db.models import Avg, Count
 from django.contrib.auth import get_user_model
 from django.shortcuts import get_object_or_404
 from rest_framework.permissions import AllowAny, IsAuthenticated
-from .models import Category, Course, Module, Lecture
-from .serializers import CategorySerializer, CourseSerializer, CourseApprovalSerializer, ModuleSerializer, LectureSerializer
+from .models import Category, Course, Module, Lecture, CourseReview
+from .serializers import CategorySerializer, CourseSerializer, CourseApprovalSerializer, ModuleSerializer, LectureSerializer, CourseReviewSerializer
 from rest_framework.exceptions import ValidationError, PermissionDenied
 from accounts.permissions import ( IsAdmin, IsInstructorOrAdmin, IsCourseOwnerOrAdmin,)
 
@@ -60,18 +61,27 @@ class CourseListCreateView(generics.ListCreateAPIView):
         ):
             return Course.objects.all().select_related(
                 'instructor', 'category'
+            ).annotate(
+                average_rating=Avg('reviews__rating'),
+                total_reviews=Count('reviews')
             )
 
         # Instructor can view all courses created by them.
         if user.is_authenticated and user.role == 'instructor':
             return Course.objects.filter(
                 instructor=user
-            ).select_related('instructor', 'category')
+            ).select_related('instructor', 'category').annotate(
+                average_rating=Avg('reviews__rating'),
+                total_reviews=Count('reviews')
+            )
 
         # Students and visitors can view approved courses only.
         return Course.objects.filter(
             status=Course.Status.APPROVED
-        ).select_related('instructor', 'category')
+        ).select_related('instructor', 'category').annotate(
+            average_rating=Avg('reviews__rating'),
+            total_reviews=Count('reviews')
+        )
 
     def perform_create(self, serializer):
         serializer.save(instructor=self.request.user)
@@ -628,3 +638,160 @@ class ProtectedLectureMediaView(APIView):
             )
 
         return response
+
+
+
+
+
+
+
+# --------------------------------------------------
+# Course Reviews and Ratings
+# --------------------------------------------------
+
+class CourseReviewListCreateView(generics.ListCreateAPIView):
+
+    serializer_class = CourseReviewSerializer
+
+    def get_permissions(self):
+        if self.request.method == 'POST':
+            return [IsAuthenticated()]
+
+        return [AllowAny()]
+
+    def get_course(self):
+        return get_object_or_404(
+            Course,
+            id=self.kwargs['course_id']
+        )
+
+    def get_queryset(self):
+
+        course = self.get_course()
+        user = self.request.user
+
+        # Reviews of approved courses are publicly visible.
+        if course.status == Course.Status.APPROVED:
+            return CourseReview.objects.filter(
+                course=course
+            ).select_related('student', 'course')
+
+        # Admin can view reviews of any course.
+        if user.is_authenticated and (
+            user.is_superuser or user.role == 'admin'
+        ):
+            return CourseReview.objects.filter(
+                course=course
+            ).select_related('student', 'course')
+
+        # The course instructor can view reviews of their own course.
+        if user.is_authenticated and (
+            user.role == 'instructor'
+            and course.instructor_id == user.id
+        ):
+            return CourseReview.objects.filter(
+                course=course
+            ).select_related('student', 'course')
+
+        return CourseReview.objects.none()
+
+    def perform_create(self, serializer):
+
+        user = self.request.user
+        course = self.get_course()
+
+        # Only students can submit reviews.
+        if user.role != 'student':
+            raise PermissionDenied(
+                "Only students can submit course reviews."
+            )
+
+        # Reviews are allowed only for approved courses.
+        if course.status != Course.Status.APPROVED:
+            raise PermissionDenied(
+                "Reviews are available only for approved courses."
+            )
+
+        # Student must be enrolled in this course.
+        is_enrolled = Enrollment.objects.filter(
+            student=user,
+            course=course
+        ).exists()
+
+        if not is_enrolled:
+            raise PermissionDenied(
+                "You must be enrolled in this course to submit a review."
+            )
+
+        # Prevent multiple reviews from the same student.
+        if CourseReview.objects.filter(
+            course=course,
+            student=user
+        ).exists():
+            raise ValidationError(
+                "You have already reviewed this course."
+            )
+
+        serializer.save(
+            course=course,
+            student=user
+        )
+
+
+class CourseReviewDetailView(generics.RetrieveUpdateDestroyAPIView):
+
+    serializer_class = CourseReviewSerializer
+
+    def get_permissions(self):
+
+        if self.request.method in ['PUT', 'PATCH', 'DELETE']:
+            return [IsAuthenticated()]
+
+        return [AllowAny()]
+
+    def get_queryset(self):
+
+        user = self.request.user
+
+        queryset = CourseReview.objects.filter(
+            course__status=Course.Status.APPROVED
+        ).select_related('student', 'course')
+
+        # Admin can view reviews of any course.
+        if user.is_authenticated and (
+            user.is_superuser or user.role == 'admin'
+        ):
+            return CourseReview.objects.all().select_related(
+                'student', 'course'
+            )
+
+        # Instructors can view reviews of their own courses.
+        if user.is_authenticated and user.role == 'instructor':
+            return CourseReview.objects.filter(
+                course__instructor=user
+            ).select_related('student', 'course')
+
+        return queryset
+
+    def perform_update(self, serializer):
+
+        review = self.get_object()
+        user = self.request.user
+
+        if user.role != 'student' or review.student_id != user.id:
+            raise PermissionDenied(
+                "You can only update your own course review."
+            )
+
+        serializer.save()
+
+    def perform_destroy(self, instance):
+
+        user = self.request.user
+
+        if user.role != 'student' or instance.student_id != user.id:
+            raise PermissionDenied(
+                "You can only delete your own course review."
+            )
+
+        instance.delete()

@@ -181,3 +181,39 @@ export const deleteModuleLecture = async (lectureId) => {
 
   return response.data;
 };
+
+
+
+
+
+// --------------------------------------------------
+// Course Reviews
+// --------------------------------------------------
+
+export const getCourseReviews = async (courseId) => {
+  const response = await api.get(`courses/${courseId}/reviews/`);
+  return response.data;
+};
+
+export const createCourseReview = async (courseId, reviewData) => {
+  const response = await api.post(
+    `courses/${courseId}/reviews/`,
+    reviewData
+  );
+  return response.data;
+};
+
+export const updateCourseReview = async (reviewId, reviewData) => {
+  const response = await api.patch(
+    `courses/reviews/${reviewId}/`,
+    reviewData
+  );
+  return response.data;
+};
+
+export const deleteCourseReview = async (reviewId) => {
+  const response = await api.delete(
+    `courses/reviews/${reviewId}/`
+  );
+  return response.data;
+};

@@ -296,3 +296,98 @@
   }
 
 }
+
+
+
+
+
+
+/* ========================================
+   Dark Theme - Lecture Learning Page
+======================================== */
+
+html[data-theme="dark"] .lecture-back-link {
+  color: var(--text-secondary);
+}
+
+html[data-theme="dark"] .lecture-back-link:hover {
+  color: var(--primary);
+}
+
+html[data-theme="dark"] .lecture-page-header h1,
+html[data-theme="dark"] .lecture-error h2 {
+  color: var(--text-primary);
+}
+
+html[data-theme="dark"] .lecture-page-header p,
+html[data-theme="dark"] .lecture-description-card > p,
+html[data-theme="dark"] .lecture-transcript p,
+html[data-theme="dark"] .lecture-duration,
+html[data-theme="dark"] .lecture-material-heading p,
+html[data-theme="dark"] .lecture-completion-card p,
+html[data-theme="dark"] .lecture-loading,
+html[data-theme="dark"] .lecture-error {
+  color: var(--text-secondary);
+}
+
+html[data-theme="dark"] .lecture-preview-badge {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+/* Lecture information, study material and progress cards */
+
+html[data-theme="dark"] .lecture-description-card,
+html[data-theme="dark"] .lecture-material-card,
+html[data-theme="dark"] .lecture-completion-card {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+/* Card headings */
+
+html[data-theme="dark"] .lecture-description-card h2,
+html[data-theme="dark"] .lecture-material-card h2,
+html[data-theme="dark"] .lecture-completion-card h2,
+html[data-theme="dark"] .lecture-transcript h3 {
+  color: var(--text-primary);
+}
+
+/* Transcript separator */
+
+html[data-theme="dark"] .lecture-transcript {
+  border-top-color: var(--border);
+}
+
+/* Study material PDF link */
+
+html[data-theme="dark"] .lecture-pdf-link {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+html[data-theme="dark"] .lecture-pdf-link:hover {
+  background: #29466b;
+}
+
+/* Completion message */
+
+html[data-theme="dark"] .lecture-progress-message {
+  color: var(--success) !important;
+}
+
+/* Complete button */
+
+html[data-theme="dark"] .lecture-complete-button {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .lecture-complete-button:hover:not(:disabled) {
+  background: var(--primary-dark);
+}
+
+html[data-theme="dark"] .lecture-complete-button:disabled {
+  background: #166534;
+  color: #ffffff;
+}
