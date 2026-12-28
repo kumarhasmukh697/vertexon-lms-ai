@@ -76,3 +76,50 @@ class MarkAllNotificationsReadView(APIView):
             'message': 'All notifications marked as read.',
             'updated_count': updated_count
         })
+
+
+
+
+
+
+class DeleteReadNotificationView(APIView):
+
+    permission_classes = [IsAuthenticated]
+
+    def delete(self, request, notification_id):
+
+        notification = get_object_or_404(
+            Notification,
+            id=notification_id,
+            recipient=request.user,
+            is_read=True
+        )
+
+        notification.delete()
+
+        return Response(
+            {
+                'message': 'Notification deleted successfully.'
+            },
+            status=status.HTTP_200_OK
+        )
+
+
+class DeleteAllReadNotificationsView(APIView):
+
+    permission_classes = [IsAuthenticated]
+
+    def delete(self, request):
+
+        deleted_count, _ = Notification.objects.filter(
+            recipient=request.user,
+            is_read=True
+        ).delete()
+
+        return Response(
+            {
+                'message': 'All read notifications deleted successfully.',
+                'deleted_count': deleted_count
+            },
+            status=status.HTTP_200_OK
+        )

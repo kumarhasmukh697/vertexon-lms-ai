@@ -25,6 +25,7 @@ import InstructorAssignmentForm from "./pages/instructor/InstructorAssignmentFor
 import InstructorAssignmentSubmissions from "./pages/instructor/InstructorAssignmentSubmissions";
 import CourseCurriculum from "./pages/instructor/CourseCurriculum";
 import ModuleLectures from "./pages/instructor/ModuleLectures";
+import AITutor from "./pages/student/AITutor";
 
 import "./styles/dashboard.css";
 
@@ -55,6 +56,7 @@ function App() {
           <Route path="quizzes/:quizId/attempt/:attemptId" element={<QuizAttempt />}/>
           <Route path="assignments" element={<Assignments />} />
           <Route path="assignments/:assignmentId" element={<AssignmentDetails />}/>
+          <Route path="ai-tutor" element={<AITutor />} />
         </Route>
       </Route>
 

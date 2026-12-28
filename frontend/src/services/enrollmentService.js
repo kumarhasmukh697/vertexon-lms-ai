@@ -27,3 +27,27 @@ export const updateLectureProgress = async (
   return response.data;
 };
 
+
+
+
+
+// Create a Razorpay order for a paid course.
+export const createPaymentOrder = async (courseId) => {
+  const response = await api.post(
+    `courses/${courseId}/create-payment-order/`
+  );
+
+  return response.data;
+};
+
+
+// Verify Razorpay payment and activate course enrollment.
+export const verifyPayment = async (paymentData) => {
+  const response = await api.post(
+    "payments/verify/",
+    paymentData
+  );
+
+  return response.data;
+};
+

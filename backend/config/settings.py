@@ -1,9 +1,11 @@
 
 
 from pathlib import Path
+from dotenv import load_dotenv
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(BASE_DIR / '.env')
 
 
 # Quick-start development settings - unsuitable for production
@@ -15,8 +17,11 @@ SECRET_KEY = '9vi3xt(&@^oa^!2t1xb)^^vbxhtt@v8sdmn2munsff$*2(9j16'
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
-
+ALLOWED_HOSTS = [
+    "localhost",
+    "127.0.0.1",
+    "false-glorious-dismount.ngrok-free.dev",
+]
 
 # Application definition
 

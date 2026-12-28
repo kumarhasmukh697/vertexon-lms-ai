@@ -22,6 +22,11 @@ from rest_framework import status
 
 from enrollments.models import Enrollment
 
+from ai_tutor.services import (
+    index_lecture_material,
+    delete_lecture_material,
+)
+
 
 
 
@@ -249,13 +254,34 @@ class LectureListCreateView(generics.ListCreateAPIView):
         module = self.get_module()
         user = self.request.user
 
-        if not ( user.is_superuser or user.role == 'admin' or module.course.instructor == user):
-            raise PermissionDenied("You cannot add lectures to this module.")
+        if not (
+            user.is_superuser
+            or user.role == 'admin'
+            or module.course.instructor == user
+        ):
+            raise PermissionDenied(
+                "You cannot add lectures to this module."
+            )
 
-        if module.course.status != Course.Status.APPROVED and not ( user.is_superuser or user.role == 'admin'):
-            raise PermissionDenied( "The course must be approved before adding lectures.")
+        if (
+            module.course.status != Course.Status.APPROVED
+            and not (user.is_superuser or user.role == 'admin')
+        ):
+            raise PermissionDenied(
+                "The course must be approved before adding lectures."
+            )
 
-        serializer.save(module=module)
+        lecture = serializer.save(module=module)
+
+        try:
+            index_lecture_material(lecture)
+        except Exception:
+            # Keep the lecture upload successful even if indexing fails.
+            import logging
+            logging.exception(
+                "Failed to index lecture material: %s",
+                lecture.id
+            )
 
 
 
@@ -285,17 +311,47 @@ class LectureDetailView(generics.RetrieveUpdateDestroyAPIView):
         lecture = self.get_object()
         user = self.request.user
 
-        if not ( user.is_superuser or user.role == 'admin' or lecture.module.course.instructor == user):
-            raise PermissionDenied( "You cannot update this lecture.")
+        if not (
+            user.is_superuser
+            or user.role == 'admin'
+            or lecture.module.course.instructor == user
+        ):
+            raise PermissionDenied(
+                "You cannot update this lecture."
+            )
 
-        serializer.save()
+        lecture = serializer.save()
+
+        try:
+            index_lecture_material(lecture)
+        except Exception:
+            import logging
+            logging.exception(
+                "Failed to re-index lecture material: %s",
+                lecture.id
+            )
 
 
     def perform_destroy(self, instance):
         user = self.request.user
 
-        if not ( user.is_superuser or user.role == 'admin' or instance.module.course.instructor == user):
-            raise PermissionDenied("You cannot delete this lecture.")
+        if not (
+            user.is_superuser
+            or user.role == 'admin'
+            or instance.module.course.instructor == user
+        ):
+            raise PermissionDenied(
+                "You cannot delete this lecture."
+            )
+
+        try:
+            delete_lecture_material(instance.id)
+        except Exception:
+            import logging
+            logging.exception(
+                "Failed to delete indexed lecture material: %s",
+                instance.id
+            )
 
         instance.delete()
 

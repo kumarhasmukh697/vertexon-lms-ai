@@ -23,9 +23,30 @@ import {
 } from "../../services/courseService";
 
 
-import { getMyEnrollments } from "../../services/enrollmentService";
+import { getMyEnrollments ,createPaymentOrder,verifyPayment} from "../../services/enrollmentService";
 import { useAuth } from "../../context/AuthContext";
 import CourseReviews from "../../components/CourseReviews";
+
+
+
+const loadRazorpayScript = () => {
+  return new Promise((resolve) => {
+    // Reuse the script if it has already been loaded.
+    if (window.Razorpay) {
+      resolve(true);
+      return;
+    }
+
+    const script = document.createElement("script");
+
+    script.src = "https://checkout.razorpay.com/v1/checkout.js";
+    script.onload = () => resolve(true);
+    script.onerror = () => resolve(false);
+
+    document.body.appendChild(script);
+  });
+};
+
 
 function CourseDetails() {
   const { courseId } = useParams();
@@ -44,6 +65,7 @@ function CourseDetails() {
 
   const [enrolling, setEnrolling] = useState(false);
   const [message, setMessage] = useState("");
+  const [paymentProcessing, setPaymentProcessing] = useState(false);
 
   // Load course details and modules.
   useEffect(() => {
@@ -159,6 +181,111 @@ function CourseDetails() {
     }
   };
 
+
+const handlePaidEnrollment = async () => {
+  try {
+    setPaymentProcessing(true);
+    setMessage("");
+
+    // Step 1: Load Razorpay Checkout.
+    const scriptLoaded = await loadRazorpayScript();
+
+    if (!scriptLoaded) {
+      setMessage(
+        "Unable to load Razorpay. Please check your internet connection and try again."
+      );
+      return;
+    }
+
+    // Step 2: Ask Django to create a Razorpay order.
+    const order = await createPaymentOrder(courseId);
+
+    // Step 3: Configure Razorpay Checkout.
+    const options = {
+      key: order.razorpay_key_id,
+      amount: order.amount,
+      currency: order.currency,
+      name: "Vertexon Learning Technologies",
+      description: order.course_title,
+      order_id: order.razorpay_order_id,
+
+      handler: async function (response) {
+        try {
+          setMessage("Verifying your payment...");
+
+          // Step 4: Verify payment through Django.
+          const result = await verifyPayment({
+            razorpay_payment_id: response.razorpay_payment_id,
+            razorpay_order_id: response.razorpay_order_id,
+            razorpay_signature: response.razorpay_signature,
+          });
+
+          // Step 5: Grant access only after backend verification.
+          setEnrolled(true);
+
+          setMessage(
+            result.message ||
+              "Payment successful! You are now enrolled in this course."
+          );
+        } catch (error) {
+          console.error("Payment verification error:", error);
+
+          const responseData = error.response?.data;
+
+          setMessage(
+            responseData?.detail ||
+              "Payment was received, but verification failed. Please contact support before attempting another payment."
+          );
+        } finally {
+          setPaymentProcessing(false);
+        }
+      },
+
+      modal: {
+        ondismiss: function () {
+          setPaymentProcessing(false);
+          setMessage(
+            "Payment window closed. You have not been enrolled."
+          );
+        },
+      },
+
+      theme: {
+        color: "#1D4ED8",
+      },
+    };
+
+    // Step 6: Open Razorpay Checkout.
+    const razorpay = new window.Razorpay(options);
+
+    razorpay.on("payment.failed", function (response) {
+      console.error("Razorpay payment failed:", response.error);
+
+      setPaymentProcessing(false);
+
+      setMessage(
+        response.error?.description ||
+          "Payment failed. Please try again."
+      );
+    });
+
+    razorpay.open();
+
+  } catch (error) {
+    console.error("Payment initiation error:", error);
+
+    const responseData = error.response?.data;
+
+    setMessage(
+      responseData?.detail ||
+        "Unable to initiate payment. Please try again."
+    );
+
+    setPaymentProcessing(false);
+  }
+};
+
+
   if (loading) {
     return (
       <div className="course-details-loading">
@@ -244,10 +371,12 @@ function CourseDetails() {
           ) : (
             <button
               className="catalog-enroll-button"
-              disabled
-              title="Razorpay integration is coming next"
+              onClick={handlePaidEnrollment}
+              disabled={paymentProcessing}
             >
-              Pay ₹{Number(course.price).toLocaleString("en-IN")} to Enroll
+              {paymentProcessing
+                ? "Processing Payment..."
+                : `Pay ₹${Number(course.price).toLocaleString("en-IN")} to Enroll`}
             </button>
           )}
 

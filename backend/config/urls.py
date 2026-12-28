@@ -13,6 +13,7 @@ urlpatterns = [
     path('api/v1/', include('assignments.urls')),
     path('api/v1/notifications/', include('notifications.urls')),
     path('api/v1/gamification/', include('gamification.urls')),
+    path('api/v1/ai-tutor/', include('ai_tutor.urls')),
 ] 
 if settings.DEBUG:
      urlpatterns += static(settings.MEDIA_URL,document_root=settings.MEDIA_ROOT)
