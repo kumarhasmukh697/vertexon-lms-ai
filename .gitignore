@@ -42,7 +42,6 @@ staticfiles/
 # User uploaded files
 backend/media/
 backend/private_media/
-
 # Chroma
 chroma_data/
 
