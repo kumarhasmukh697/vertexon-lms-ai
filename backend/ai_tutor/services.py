@@ -232,6 +232,7 @@ def generate_tutor_answer(question, relevant_chunks, conversation_history=None):
         "content": user_prompt
     })
 
+    
     response = client.chat.completions.create(
         model=CHAT_MODEL,
         messages=messages,
@@ -241,29 +242,41 @@ def generate_tutor_answer(question, relevant_chunks, conversation_history=None):
 
     print("\n========== EURI RESPONSE DEBUG ==========")
 
-    print(
-        "Generated answer:",
-        repr(response.choices[0].message.content)
-    )
+    # Check whether the API returned a usable response.
+    if not response.choices:
+        print("ERROR: Euri returned no choices.")
+        raise RuntimeError("The AI model returned no response.")
 
-    print(
-        "Finish reason:",
-        response.choices[0].finish_reason
-    )
+    choice = response.choices[0]
 
-    print(
-        "Model:",
-        response.model
-    )
+    answer_content = choice.message.content
+
+    print("Generated answer:", repr(answer_content))
+    print("Finish reason:", choice.finish_reason)
+    print("Model:", response.model)
+
+    # Do not return sources alongside an empty answer.
+    if not answer_content or not answer_content.strip():
+        print("ERROR: Euri returned an empty answer.")
+        print("Finish reason:", choice.finish_reason)
+
+        raise RuntimeError(
+            "The AI model returned an empty answer. Please try again."
+        )
 
     print("========== END EURI DEBUG ==========\n")
 
     return {
-        "answer": response.choices[0].message.content,
+        "answer": answer_content.strip(),
         "sources": sources,
         "model": response.model,
-        "total_tokens": response.usage.total_tokens
+        "total_tokens": (
+            response.usage.total_tokens
+            if response.usage
+            else 0
+        )
     }
+
 
 
 # =====================================================

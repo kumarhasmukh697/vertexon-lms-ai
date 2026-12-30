@@ -189,56 +189,112 @@ function Dashboard() {
           </div>
         )}
 
+        
         {/* Enrolled courses */}
         {!loading && !error && enrollments.length > 0 && (
-          <div className="enrolled-courses-list">
+          <div className="dashboard-learning-grid">
 
-            {enrollments.map((enrollment) => (
-              <div
-                className="enrolled-course-card"
-                key={enrollment.id}
-              >
-                <div className="course-card-icon">
-                  <BookOpen size={27} />
-                </div>
+            {enrollments.map((enrollment, index) => {
+              const progress = Math.min(
+                100,
+                Math.max(
+                  0,
+                  Number(enrollment.progress_percentage) || 0
+                )
+              );
 
-                <div className="course-card-content">
-                  <h3>{enrollment.course_title}</h3>
+              const courseId =
+                enrollment.course_id ||
+                (typeof enrollment.course === "object"
+                  ? enrollment.course?.id
+                  : enrollment.course);
 
-                  <p>
-                    {enrollment.completed_lectures} of{" "}
-                    {enrollment.total_lectures} lectures completed
-                  </p>
+              const completed =
+                enrollment.status?.toUpperCase() === "COMPLETED";
 
-                  <div className="course-progress">
-                    <div
-                      className="course-progress-fill"
-                      style={{
-                        width: `${Math.min(
-                          100,
-                          Math.max(
-                            0,
-                            Number(enrollment.progress_percentage) || 0
-                          )
-                        )}%`,
-                      }}
-                    />
+              const courseColors = [
+                "blue",
+                "purple",
+                "orange",
+                "green",
+              ];
+
+              const color = courseColors[index % courseColors.length];
+
+              const cardContent = (
+                <>
+                  <div className={`dashboard-learning-banner ${color}`}>
+                    <div className="dashboard-learning-icon">
+                      <BookOpen size={30} />
+                    </div>
+
+                    <span className="dashboard-learning-status">
+                      {completed ? "Completed" : "In Progress"}
+                    </span>
+
+                    <span className="dashboard-learning-number">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
                   </div>
 
-                  <span className="course-progress-label">
-                    {enrollment.progress_percentage}% completed
-                  </span>
-                </div>
+                  <div className="dashboard-learning-content">
 
-                <span
-                  className={`course-status ${
-                    enrollment.status?.toLowerCase()
-                  }`}
+                    <h3>{enrollment.course_title}</h3>
+
+                    <p className="dashboard-learning-description">
+                      {completed
+                        ? "Congratulations! You have completed this course."
+                        : "Continue your learning journey and reach your goals."}
+                    </p>
+
+                    <div className="dashboard-learning-meta">
+                      <span>
+                        <BookOpen size={14} />
+                        {enrollment.completed_lectures || 0} /{" "}
+                        {enrollment.total_lectures || 0} lessons
+                      </span>
+
+                      <strong>{progress}%</strong>
+                    </div>
+
+                    <div className="dashboard-learning-progress">
+                      <div
+                        className="dashboard-learning-progress-fill"
+                        style={{ width: `${progress}%` }}
+                      />
+                    </div>
+
+                    <div className="dashboard-learning-footer">
+                      <span>
+                        {completed ? "Review Course" : "Continue Learning"}
+                      </span>
+
+                      <span className="dashboard-learning-arrow">
+                        <ArrowRight size={17} />
+                      </span>
+                    </div>
+
+                  </div>
+                </>
+              );
+
+              return courseId ? (
+                <Link
+                  to={`/student/courses/${courseId}`}
+                  className="dashboard-learning-card"
+                  key={enrollment.id}
                 >
-                  {enrollment.status}
-                </span>
-              </div>
-            ))}
+                  {cardContent}
+                </Link>
+              ) : (
+                <div
+                  className="dashboard-learning-card"
+                  key={enrollment.id}
+                >
+                  {cardContent}
+                </div>
+              );
+            })}
 
           </div>
         )}

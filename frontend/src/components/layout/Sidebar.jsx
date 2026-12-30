@@ -53,11 +53,7 @@ const navigationItems = [
     path: "/student/ai-tutor",
     icon: BrainCircuit
   },
-  {
-    label: "Notifications",
-    path: "/student/notifications",
-    icon: Bell
-  }
+
 ];
 
 function Sidebar() {

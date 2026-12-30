@@ -214,9 +214,16 @@ function AITutor() {
         const studentMessage = response.question;
         const assistantMessage = response.answer;
 
-        if (!studentMessage || !assistantMessage) {
-        throw new Error("Invalid response received from AI Tutor.");
-        }
+        if (
+          !studentMessage ||
+          !assistantMessage ||
+          typeof assistantMessage.content !== "string" ||
+          !assistantMessage.content.trim()
+      ) {
+          throw new Error(
+              "The AI Tutor could not generate an answer. Please try again."
+          );
+      }
 
         setActiveConversation((previous) => ({
         ...previous,

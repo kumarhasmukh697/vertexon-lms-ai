@@ -1,5 +1,6 @@
 
 import { useEffect, useMemo, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 import {
   BookOpen,
@@ -12,6 +13,7 @@ import {
 import { getMyEnrollments } from "../../services/enrollmentService";
 
 function MyCourses() {
+  const navigate = useNavigate();
   const [enrollments, setEnrollments] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -238,60 +240,87 @@ function MyCourses() {
           )}
 
         {/* Course list */}
-        {!loading && !error && filteredCourses.length > 0 && (
-          <div className="enrolled-courses-list">
+        {/* Course list */}
+{!loading && !error && filteredCourses.length > 0 && (
+  <div className="enrolled-courses-list">
 
-            {filteredCourses.map((enrollment) => {
-              const progress = Math.min(
-                100,
-                Math.max(0, Number(enrollment.progress_percentage) || 0)
-              );
+    {filteredCourses.map((enrollment) => {
+      const progress = Math.min(
+        100,
+        Math.max(0, Number(enrollment.progress_percentage) || 0)
+      );
 
-              return (
-                <div
-                  className="enrolled-course-card"
-                  key={enrollment.id}
-                >
-                  <div className="course-card-icon">
-                    <BookOpen size={27} />
-                  </div>
+      // Support common DRF representations of the course relationship.
+      const courseId =
+        enrollment.course_id ||
+        (typeof enrollment.course === "object"
+          ? enrollment.course?.id
+          : enrollment.course);
 
-                  <div className="course-card-content">
+      return (
+        <div
+          className="enrolled-course-card"
+          key={enrollment.id}
+          role="link"
+          tabIndex={courseId ? 0 : -1}
+          onClick={() => {
+            if (courseId) {
+              navigate(`/student/courses/${courseId}`);
+            }
+          }}
+          onKeyDown={(event) => {
+            if (
+              courseId &&
+              (event.key === "Enter" || event.key === " ")
+            ) {
+              event.preventDefault();
+              navigate(`/student/courses/${courseId}`);
+            }
+          }}
+          style={{
+            cursor: courseId ? "pointer" : "default",
+          }}
+        >
+          <div className="course-card-icon">
+            <BookOpen size={27} />
+          </div>
 
-                    <h3>{enrollment.course_title}</h3>
+          <div className="course-card-content">
 
-                    <p>
-                      {enrollment.completed_lectures} of{" "}
-                      {enrollment.total_lectures} lectures completed
-                    </p>
+            <h3>{enrollment.course_title}</h3>
 
-                    <div className="course-progress">
-                      <div
-                        className="course-progress-fill"
-                        style={{ width: `${progress}%` }}
-                      />
-                    </div>
+            <p>
+              {enrollment.completed_lectures} of{" "}
+              {enrollment.total_lectures} lectures completed
+            </p>
 
-                    <span className="course-progress-label">
-                      {progress}% completed
-                    </span>
+            <div className="course-progress">
+              <div
+                className="course-progress-fill"
+                style={{ width: `${progress}%` }}
+              />
+            </div>
 
-                  </div>
-
-                  <span
-                    className={`course-status ${
-                      enrollment.status?.toLowerCase()
-                    }`}
-                  >
-                    {enrollment.status}
-                  </span>
-
-                </div>
-              );
-            })}
+            <span className="course-progress-label">
+              {progress}% completed
+            </span>
 
           </div>
-        )}
+
+          <span
+            className={`course-status ${
+              enrollment.status?.toLowerCase()
+            }`}
+          >
+            {enrollment.status}
+          </span>
+
+        </div>
+      );
+    })}
+
+  </div>
+)}
 
       </section>
 

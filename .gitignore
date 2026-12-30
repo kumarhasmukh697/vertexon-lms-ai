@@ -32,3 +32,19 @@ Thumbs.db
 # add the chroma_data
 chroma_data/
 test_chroma.py
+
+
+# Django
+*.log
+db.sqlite3
+staticfiles/
+
+# User uploaded files
+backend/media/
+backend/private_media/
+
+# Chroma
+chroma_data/
+
+# IDE
+.vscode/

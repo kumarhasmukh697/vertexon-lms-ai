@@ -19,7 +19,27 @@ import {
   enrollInCourse,
 } from "../../services/courseService";
 
-import { getMyEnrollments } from "../../services/enrollmentService";
+import { getMyEnrollments,createPaymentOrder,verifyPayment } from "../../services/enrollmentService";
+
+
+
+const loadRazorpayScript = () => {
+  return new Promise((resolve) => {
+    if (window.Razorpay) {
+      resolve(true);
+      return;
+    }
+
+    const script = document.createElement("script");
+
+    script.src = "https://checkout.razorpay.com/v1/checkout.js";
+    script.onload = () => resolve(true);
+    script.onerror = () => resolve(false);
+
+    document.body.appendChild(script);
+  });
+};
+
 
 function CourseCatalog() {
   const [courses, setCourses] = useState([]);
@@ -148,6 +168,110 @@ function CourseCatalog() {
       setEnrollingCourse(null);
     }
   };
+
+
+
+const handlePaidEnrollment = async (courseId) => {
+  try {
+    setEnrollingCourse(courseId);
+    setEnrollmentError("");
+    setEnrollmentSuccess("");
+
+    // Load Razorpay Checkout.
+    const scriptLoaded = await loadRazorpayScript();
+
+    if (!scriptLoaded) {
+      throw new Error("Unable to load Razorpay Checkout.");
+    }
+
+    // Create the order through Django.
+    const order = await createPaymentOrder(courseId);
+
+    const options = {
+      key: order.razorpay_key_id,
+      amount: order.amount,
+      currency: order.currency,
+      name: "Vertexon Learning Technologies",
+      description: order.course_title,
+      order_id: order.razorpay_order_id,
+
+      handler: async function (response) {
+        try {
+          // Verify payment through Django.
+          const result = await verifyPayment({
+            razorpay_payment_id: response.razorpay_payment_id,
+            razorpay_order_id: response.razorpay_order_id,
+            razorpay_signature: response.razorpay_signature,
+          });
+
+          // Fetch the updated enrollment list.
+          const enrollmentData = await getMyEnrollments();
+
+          const enrollmentList = Array.isArray(enrollmentData)
+            ? enrollmentData
+            : enrollmentData.results || [];
+
+          setEnrollments(enrollmentList);
+
+          setEnrollmentSuccess(
+            result.message ||
+              "Payment successful! You are now enrolled."
+          );
+        } catch (error) {
+          console.error("Payment verification error:", error);
+
+          setEnrollmentError(
+            "Payment may have been received, but enrollment confirmation failed. Please check My Enrollments before attempting another payment."
+          );
+        } finally {
+          setEnrollingCourse(null);
+        }
+      },
+
+      modal: {
+        ondismiss: function () {
+          setEnrollingCourse(null);
+          setEnrollmentError(
+            "Payment window closed. No enrollment was created through this attempt."
+          );
+        },
+      },
+
+      theme: {
+        color: "#1D4ED8",
+      },
+    };
+
+    const razorpay = new window.Razorpay(options);
+
+    razorpay.on("payment.failed", function (response) {
+      console.error("Razorpay payment failed:", response.error);
+
+      setEnrollingCourse(null);
+
+      setEnrollmentError(
+        response.error?.description ||
+          "Payment failed. Please try again."
+      );
+    });
+
+    razorpay.open();
+
+  } catch (error) {
+    console.error("Payment initiation error:", error);
+
+    const responseData = error.response?.data;
+
+    setEnrollmentError(
+      responseData?.detail ||
+        error.message ||
+        "Unable to initiate payment. Please try again."
+    );
+
+    setEnrollingCourse(null);
+  }
+};
+
 
   return (
     <div className="student-dashboard course-catalog-page">
@@ -371,18 +495,27 @@ function CourseCatalog() {
                         Enrolled
                       </button>
                     ) : (
-                      <button
-                        className="catalog-enroll-button"
-                        onClick={(event) => {
+                      
+                    <button
+                      className="catalog-enroll-button"
+                      onClick={(event) => {
                         event.stopPropagation();
-                        handleEnrollment(course.id);
-                        }}
-                        disabled={enrollingCourse === course.id}
-                      >
-                        {enrollingCourse === course.id
-                          ? "Enrolling..."
-                          : "Enroll Now"}
-                      </button>
+
+                        if (Number(course.price) === 0) {
+                          handleEnrollment(course.id);
+                        } else {
+                          handlePaidEnrollment(course.id);
+                        }
+                      }}
+                      disabled={enrollingCourse === course.id}
+                    >
+                      {enrollingCourse === course.id
+                        ? "Processing..."
+                        : Number(course.price) === 0
+                          ? "Enroll Now"
+                          : `Pay ₹${Number(course.price).toLocaleString("en-IN")} to Enroll`}
+                    </button>
+
                     )}
 
                   </div>
