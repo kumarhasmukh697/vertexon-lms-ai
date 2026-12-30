@@ -43,6 +43,7 @@ staticfiles/
 backend/media/
 backend/private_media/
 backend/private_media/lectures/
+
 # Chroma
 chroma_data/
 
