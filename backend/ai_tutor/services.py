@@ -1,9 +1,10 @@
+
 import os
 import uuid
 from pathlib import Path
-import pymupdf
 
 import chromadb
+import pymupdf
 from dotenv import load_dotenv
 from openai import OpenAI
 
@@ -42,20 +43,13 @@ chroma_client = chromadb.PersistentClient(
     path=str(CHROMA_PATH)
 )
 
-
-# =====================================================
-# 4. Access existing collection
-# =====================================================
-
-collection = chroma_client.get_collection(
+collection = chroma_client.get_or_create_collection(
     name="vertexon_lecture_material"
 )
 
 
-
-
 # =====================================================
-# 5. AI Tutor configuration
+# 4. AI Tutor configuration
 # =====================================================
 
 EMBEDDING_MODEL = "text-embedding-3-small"
@@ -65,11 +59,8 @@ SIMILARITY_THRESHOLD = 0.701
 TOP_K = 5
 
 
-print("Chroma collection count:", collection.count())
-
-
 # =====================================================
-# 6. Generate embedding for student question
+# 5. Generate embedding for student question
 # =====================================================
 
 def generate_question_embedding(question):
@@ -83,14 +74,16 @@ def generate_question_embedding(question):
 
 
 # =====================================================
-# 7. Retrieve relevant course material
+# 6. Retrieve relevant course material
 # =====================================================
 
 def retrieve_course_material(question, course_id):
 
+    if collection.count() == 0:
+        return []
+
     question_embedding = generate_question_embedding(question)
 
-    # Retrieve only the most relevant chunks
     results = collection.query(
         query_embeddings=[question_embedding],
         n_results=min(TOP_K, collection.count()),
@@ -115,20 +108,11 @@ def retrieve_course_material(question, course_id):
                 "metadata": results["metadatas"][0][index]
             })
 
-    print("\n========== RAG RETRIEVAL ==========")
-    print("Selected course:", course_id)
-    print("Retrieved candidates:", len(results["documents"][0]))
-    print("Accepted relevant chunks:", len(relevant_chunks))
-    print("Distances:", results["distances"][0])
-    print("===================================\n")
-
     return relevant_chunks
 
 
-
-
 # =====================================================
-# 8. Generate AI Tutor answer
+# 7. Generate AI Tutor answer
 # =====================================================
 
 def generate_tutor_answer(question, relevant_chunks, conversation_history=None):
@@ -204,6 +188,7 @@ def generate_tutor_answer(question, relevant_chunks, conversation_history=None):
 
     # Include recent conversation messages for follow-up questions.
     for previous_message in (conversation_history or []):
+
         role = (
             "assistant"
             if previous_message["role"] == "assistant"
@@ -232,7 +217,6 @@ def generate_tutor_answer(question, relevant_chunks, conversation_history=None):
         "content": user_prompt
     })
 
-    
     response = client.chat.completions.create(
         model=CHAT_MODEL,
         messages=messages,
@@ -240,31 +224,15 @@ def generate_tutor_answer(question, relevant_chunks, conversation_history=None):
         temperature=0.3
     )
 
-    print("\n========== EURI RESPONSE DEBUG ==========")
-
-    # Check whether the API returned a usable response.
     if not response.choices:
-        print("ERROR: Euri returned no choices.")
         raise RuntimeError("The AI model returned no response.")
 
-    choice = response.choices[0]
+    answer_content = response.choices[0].message.content
 
-    answer_content = choice.message.content
-
-    print("Generated answer:", repr(answer_content))
-    print("Finish reason:", choice.finish_reason)
-    print("Model:", response.model)
-
-    # Do not return sources alongside an empty answer.
     if not answer_content or not answer_content.strip():
-        print("ERROR: Euri returned an empty answer.")
-        print("Finish reason:", choice.finish_reason)
-
         raise RuntimeError(
             "The AI model returned an empty answer. Please try again."
         )
-
-    print("========== END EURI DEBUG ==========\n")
 
     return {
         "answer": answer_content.strip(),
@@ -278,15 +246,12 @@ def generate_tutor_answer(question, relevant_chunks, conversation_history=None):
     }
 
 
-
 # =====================================================
-# 9. Complete RAG pipeline
+# 8. Complete RAG pipeline
 # =====================================================
 
 def ask_ai_tutor(question, course_id, conversation_history=None):
 
-    # Include recent student questions to improve retrieval
-    # when the current question is a follow-up.
     previous_questions = [
         message["content"]
         for message in (conversation_history or [])
@@ -311,11 +276,8 @@ def ask_ai_tutor(question, course_id, conversation_history=None):
     return result
 
 
-
-
-
 # =====================================================
-# 10. Extract text from uploaded PDF
+# 9. Extract text from uploaded PDF
 # =====================================================
 
 def extract_pdf_text(file_field):
@@ -323,7 +285,6 @@ def extract_pdf_text(file_field):
     extracted_pages = []
 
     with file_field.storage.open(file_field.name, "rb") as pdf_file:
-
         pdf_bytes = pdf_file.read()
 
     pdf_document = pymupdf.open(
@@ -349,14 +310,10 @@ def extract_pdf_text(file_field):
 
 
 # =====================================================
-# 11. Split text into manageable chunks
+# 10. Split text into manageable chunks
 # =====================================================
 
-def create_text_chunks(
-    text,
-    chunk_size=1000,
-    overlap=150
-):
+def create_text_chunks(text, chunk_size=1000, overlap=150):
 
     text = text.strip()
 
@@ -394,7 +351,7 @@ def create_text_chunks(
 
 
 # =====================================================
-# 12. Generate embeddings for document chunks
+# 11. Generate embeddings for document chunks
 # =====================================================
 
 def generate_document_embeddings(chunks):
@@ -411,7 +368,7 @@ def generate_document_embeddings(chunks):
 
 
 # =====================================================
-# 13. Index lecture material in ChromaDB
+# 12. Index lecture material in ChromaDB
 # =====================================================
 
 def index_lecture_material(lecture):
@@ -424,10 +381,7 @@ def index_lecture_material(lecture):
     chunks = []
     metadatas = []
 
-    # ---------------------------------------------
     # Process lecture PDF
-    # ---------------------------------------------
-
     if lecture.pdf_material:
 
         pdf_pages = extract_pdf_text(
@@ -459,10 +413,7 @@ def index_lecture_material(lecture):
                     "material_type": "pdf"
                 })
 
-    # ---------------------------------------------
     # Process lecture transcript
-    # ---------------------------------------------
-
     if lecture.transcript and lecture.transcript.strip():
 
         transcript_chunks = create_text_chunks(
@@ -486,31 +437,18 @@ def index_lecture_material(lecture):
                 "material_type": "transcript"
             })
 
-    # ---------------------------------------------
-    # Remove previous indexed content for lecture
-    # ---------------------------------------------
-
+    # Remove previously indexed lecture content.
     collection.delete(
         where={"lecture_id": lecture_id}
     )
 
-    # No material to index.
     if not chunks:
-        print(
-            f"No indexable material found for lecture: {lecture.title}"
-        )
         return 0
 
-    # ---------------------------------------------
-    # Generate embeddings
-    # ---------------------------------------------
-
+    # Generate embeddings.
     embeddings = generate_document_embeddings(chunks)
 
-    # ---------------------------------------------
-    # Store chunks in ChromaDB
-    # ---------------------------------------------
-
+    # Store chunks in ChromaDB.
     ids = [
         f"{lecture_id}_{uuid.uuid4()}"
         for _ in chunks
@@ -523,16 +461,11 @@ def index_lecture_material(lecture):
         metadatas=metadatas
     )
 
-    print(
-        f"Successfully indexed {len(chunks)} chunks "
-        f"for lecture: {lecture.title}"
-    )
-
     return len(chunks)
 
 
 # =====================================================
-# 14. Delete indexed lecture material
+# 13. Delete indexed lecture material
 # =====================================================
 
 def delete_lecture_material(lecture_id):
@@ -541,8 +474,4 @@ def delete_lecture_material(lecture_id):
         where={
             "lecture_id": str(lecture_id)
         }
-    )
-
-    print(
-        f"Deleted indexed material for lecture: {lecture_id}"
     )

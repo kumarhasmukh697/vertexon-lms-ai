@@ -1,0 +1,43 @@
+
+# Git
+.git/
+.gitignore
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.log
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Frontend dependencies and build output
+frontend/node_modules/
+frontend/dist/
+
+# IDE and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# ChromaDB local data
+chroma_data/
+
+# Django generated files
+backend/staticfiles/
+
+# User-uploaded data (will be mounted as persistent volumes)
+backend/media/
+backend/private_media/
